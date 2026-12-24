@@ -1,36 +1,40 @@
 <div align="center">
-  <img src="./assets/icon.png" alt="Molis Molecular" width="84" height="84" />
+  <img src="./docs/assets/icon.png" alt="Molis Molecular" width="84" height="84" />
   <h1>Molis Molecular</h1>
   <p><strong>Lightroom meets Figma for 3D molecular structures.</strong></p>
   <p>Publication-grade protein figures & hardware ray-traced molecular theater — no scripting required.</p>
 
   <p>
-    <a href="https://github.com/yuannchan/Molis/releases/latest">
-      <img src="https://img.shields.io/badge/Download-v0.3.0%20Releases-18181b?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
+    <a href="https://yuannchan.github.io/Molis/">
+      <img src="https://img.shields.io/badge/Official%20Site-yuannchan.github.io-2563eb?style=for-the-badge" alt="Official Website" />
     </a>
     <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89">
       <img src="https://img.shields.io/badge/Microsoft%20Store-Get%20Molis%20Molecular-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Get on Microsoft Store" />
+    </a>
+    <a href="https://github.com/yuannchan/Molis/releases/latest">
+      <img src="https://img.shields.io/badge/Download-v0.3.0%20Releases-18181b?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
     </a>
   </p>
 
   <p>
     <a href="#中文简介">中文简介</a> ·
+    <a href="https://yuannchan.github.io/Molis/">Official Website</a> ·
     <a href="https://github.com/yuannchan/Molis/releases/latest">Downloads (Win / macOS / Android)</a> ·
     <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89">Microsoft Store</a> ·
     <a href="https://afdian.com/a/yuannchan">爱发电 (Afdian)</a> ·
-    <a href="./PRIVACY.md">Privacy Policy</a>
+    <a href="https://yuannchan.github.io/Molis/privacy-policy.html">Privacy Policy</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="./assets/screenshots/shot1-hero-complex.png" alt="Molis Molecular Workspace" width="100%" />
+  <img src="./docs/assets/screenshots/shot1-hero-complex.png" alt="Molis Molecular Workspace" width="100%" />
 </p>
 
 ---
 
 ## Downloads (v0.3.0)
 
-Grab the latest installers directly from **[GitHub Releases](https://github.com/yuannchan/Molis/releases/latest)**:
+Visit the **[Official Website](https://yuannchan.github.io/Molis/)** or grab installers directly from **[GitHub Releases](https://github.com/yuannchan/Molis/releases/latest)**:
 
 | Platform | Package | Highlights |
 | :--- | :--- | :--- |
@@ -67,10 +71,10 @@ Creating a clean, journal-ready protein figure shouldn't require memorizing comm
 
 | Annotation Layers | Multi-Panel Layout & Export |
 | :---: | :---: |
-| <img src="./assets/screenshots/shot2-annotations.png" alt="Annotations" width="100%" /> | <img src="./assets/screenshots/shot3-layout-export.png" alt="Layout and Export" width="100%" /> |
+| <img src="./docs/assets/screenshots/shot2-annotations.png" alt="Annotations" width="100%" /> | <img src="./docs/assets/screenshots/shot3-layout-export.png" alt="Layout and Export" width="100%" /> |
 
 <p align="center">
-  <img src="./assets/screenshots/shot4-studio-cover.png" alt="Studio Cover Preset" width="88%" />
+  <img src="./docs/assets/screenshots/shot4-studio-cover.png" alt="Studio Cover Preset" width="88%" />
 </p>
 
 ---
@@ -92,7 +96,7 @@ Creating a clean, journal-ready protein figure shouldn't require memorizing comm
 
 ## Local-First Privacy
 
-All local structure files, annotations, and exported figures are processed strictly on your device and are **never uploaded to any developer server**. Safe for unpublished manuscripts and confidential structures. See the full [Privacy Policy](./PRIVACY.md).
+All local structure files, annotations, and exported figures are processed strictly on your device and are **never uploaded to any developer server**. Safe for unpublished manuscripts and confidential structures. See the full [Privacy Policy](https://yuannchan.github.io/Molis/privacy-policy.html).
 
 ## Feedback & Bug Reports
 
@@ -104,13 +108,14 @@ Have a feature request, journal template idea, or bug report? Please open an [Is
 
 **Molis Molecular** 是一款面向生命科学学者与研究生的现代分子结构可视化与论文制图工作室——将摄影级光影质感与自由标注引入三维分子结构展示，**无需编写脚本命令**，三步直出出版级蛋白结构插图。
 
+- **官方主页**：https://yuannchan.github.io/Molis/
 - **全平台最新安装包下载（Windows / macOS / Android）**：https://github.com/yuannchan/Molis/releases/latest
 - **Windows 微软商店正版下载**：https://apps.microsoft.com/detail/9PG4MVLN9B89
 - **爱发电官方主页（Pro 永久授权码购买与支持）**：https://afdian.com/a/yuannchan
 - **v0.3.0 核心升级**：Windows 端全面切换全新原生硬件光追引擎（安装包仅约 5 MB），支持瓷釉/暖陶/翠玉/拉丝金属/手绘等高阶材质与「剧场模式」受体对接与信号动画；同步提供 macOS（Apple Silicon + Intel）与 Android 正式签名版。
 - **定价**：免费版功能完整；**Molis Pro 一次性买断仅 ¥12（$1.99 USD）**，永久去水印并解锁 600 DPI 无损 TIFF、Illustrator 可编辑矢量 SVG、4K 透明底、完整剧场导演台与全部科研渲染风格及色板。
-- **隐私安全**：100% 本地处理，未发表的结构文件绝不上传任何服务器。详见 [隐私政策](./PRIVACY.md)。
+- **隐私安全**：100% 本地处理，未发表的结构文件绝不上传任何服务器。详见 [隐私政策](https://yuannchan.github.io/Molis/privacy-policy.html)。
 
 ---
 
-*Note: This repository hosts the official releases, documentation, and issue tracker for Molis Molecular. Molis Molecular is proprietary software (© 2026 yuannchan).*
+*Note: This repository hosts the official website, releases, and issue tracker for Molis Molecular. Molis Molecular is proprietary software (© 2026 yuannchan).*
