@@ -1,48 +1,57 @@
 <div align="center">
-  <img src="./docs/assets/icon.png" alt="Molis Molecular" width="84" height="84" />
+  <img src="./assets/icon.png" alt="Molis Molecular" width="84" height="84" />
   <h1>Molis Molecular</h1>
   <p><strong>Lightroom meets Figma for 3D molecular structures.</strong></p>
-  <p>Publication-grade protein figures in three intuitive steps — no PyMOL syntax or scripting required.</p>
+  <p>Publication-grade protein figures & hardware ray-traced molecular theater — no scripting required.</p>
 
   <p>
+    <a href="https://github.com/yuannchan/Molis/releases/latest">
+      <img src="https://img.shields.io/badge/Download-v0.3.0%20Releases-18181b?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
+    </a>
     <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89">
-      <img src="https://img.shields.io/badge/Microsoft%20Store-Get%20Molis Molecular-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Get on Microsoft Store" />
-    </a>
-    <a href="https://yuannchan.github.io/Molis/app/">
-      <img src="https://img.shields.io/badge/Live%20Web%20Demo-Try%20Now-0f172a?style=for-the-badge" alt="Try Live Web Demo" />
-    </a>
-    <a href="https://yuannchan.github.io/Molis/">
-      <img src="https://img.shields.io/badge/Official%20Site-yuannchan.github.io-2563eb?style=for-the-badge" alt="Official Website" />
+      <img src="https://img.shields.io/badge/Microsoft%20Store-Get%20Molis%20Molecular-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Get on Microsoft Store" />
     </a>
   </p>
 
   <p>
     <a href="#中文简介">中文简介</a> ·
-    <a href="https://yuannchan.github.io/Molis/">Official Website</a> ·
-    <a href="https://yuannchan.github.io/Molis/app/">Try Web Demo</a> ·
+    <a href="https://github.com/yuannchan/Molis/releases/latest">Downloads (Win / macOS / Android)</a> ·
     <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89">Microsoft Store</a> ·
     <a href="https://afdian.com/a/yuannchan">爱发电 (Afdian)</a> ·
-    <a href="./docs/privacy-policy.html">Privacy Policy</a>
+    <a href="./PRIVACY.md">Privacy Policy</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="./docs/assets/screenshots/shot1-hero-complex.png" alt="Molis Molecular Workspace" width="100%" />
+  <img src="./assets/screenshots/shot1-hero-complex.png" alt="Molis Molecular Workspace" width="100%" />
 </p>
+
+---
+
+## Downloads (v0.3.0)
+
+Grab the latest installers directly from **[GitHub Releases](https://github.com/yuannchan/Molis/releases/latest)**:
+
+| Platform | Package | Highlights |
+| :--- | :--- | :--- |
+| **Windows (x64)** | `Molis-Setup-0.3.0-x64.exe` / `Molis-0.3.0-win-x64.zip` / [Microsoft Store](https://apps.microsoft.com/detail/9PG4MVLN9B89) | Native GPU hardware ray-tracing engine (~5 MB), instant launch |
+| **macOS (Apple Silicon)** | `Molis-0.3.0-mac-arm64.dmg` | Universal desktop studio for M-series Macs |
+| **macOS (Intel)** | `Molis-0.3.0-mac-x64.dmg` | Desktop studio for Intel Macs |
+| **Android** | `Molis-v0.3.0-android.apk` | Signed mobile release package |
 
 ---
 
 ## Why Molis Molecular?
 
-Creating a clean, journal-ready protein figure shouldn't require memorizing command-line syntax or spending a weekend debugging scripts. **Molis Molecular** is a modern desktop molecular visualization studio built for researchers, graduate students, and life-science teams.
+Creating a clean, journal-ready protein figure shouldn't require memorizing command-line syntax or spending a weekend debugging scripts. **Molis Molecular** is a modern molecular visualization studio built for researchers, graduate students, and life-science teams.
 
-### Three Guided Steps from Raw PDB to Journal Figure
+### Key Capabilities
 
-1. **Step 1 · Structure & Analysis**
-   - Drag and drop local `.pdb` / `.cif` files or fetch any 4-letter PDB ID directly from RCSB; align multiple structures with one-click Kabsch superposition and instant RMSD readout.
-   - **Curated scientific aesthetics**: Porcelain-matte, soft-ink outline, and studio-cover presets paired with low-saturation academic and colorblind-safe palettes.
+1. **Step 1 · Structure, Superposition & Analysis**
+   - Drag and drop local `.pdb` / `.cif` / `.bcif` files or fetch any 4-letter PDB ID directly from RCSB; align multiple structures with Matchmaker / Kabsch superposition, iterative pruning, and instant RMSD readout.
+   - **Curated scientific aesthetics**: Porcelain-matte, warm clay, jade, brushed metal, soft-ink Goodsell, and studio-cover presets paired with low-saturation academic and colorblind-safe palettes.
+   - **Theater Mode & Director**: Present receptor-ligand docking, membrane environments, and downstream signaling animations with one-click presentation presets and custom director controls.
    - **Visual interaction analysis**: Select any two entities (e.g., Chain A ↔ Ligand B) to compute hydrogen bonds, salt bridges, and hydrophobic contacts with automatic sidechain highlighting and crisp dashed lines.
-   - Interactive sequence bar synced directly with the 3D viewport + optional AI command bar for natural-language styling.
 
 2. **Step 2 · Annotation Layers**
    - Automatically locks the 3D camera so your viewpoint stays undisturbed while placing labels.
@@ -58,10 +67,10 @@ Creating a clean, journal-ready protein figure shouldn't require memorizing comm
 
 | Annotation Layers | Multi-Panel Layout & Export |
 | :---: | :---: |
-| <img src="./docs/assets/screenshots/shot2-annotations.png" alt="Annotations" width="100%" /> | <img src="./docs/assets/screenshots/shot3-layout-export.png" alt="Layout and Export" width="100%" /> |
+| <img src="./assets/screenshots/shot2-annotations.png" alt="Annotations" width="100%" /> | <img src="./assets/screenshots/shot3-layout-export.png" alt="Layout and Export" width="100%" /> |
 
 <p align="center">
-  <img src="./docs/assets/screenshots/shot4-studio-cover.png" alt="Studio Cover Preset" width="88%" />
+  <img src="./assets/screenshots/shot4-studio-cover.png" alt="Studio Cover Preset" width="88%" />
 </p>
 
 ---
@@ -70,21 +79,20 @@ Creating a clean, journal-ready protein figure shouldn't require memorizing comm
 
 | Feature | Free Edition (`$0`) | Molis Pro (`$1.99 USD / ¥12 CNY` One-Time) |
 | :--- | :---: | :---: |
-| 3D Visualization, Kabsch Alignment & Sequence Bar | ✅ | ✅ |
+| 3D Visualization, Superposition & Sequence Bar | ✅ | ✅ |
 | H-Bond, Salt Bridge & Hydrophobic Contact Analysis | ✅ | ✅ |
 | Draggable Annotation Layers & Leader Lines | ✅ | ✅ |
-| Scientific Render Presets & Color Palettes | 5 Core Styles & Palettes | **All 17 Styles & 15 Curated Palettes** |
+| Scientific Render Presets & Color Palettes | Core Styles & Palettes | **All Styles & Curated Palettes** |
+| Theater Mode | Showcase Preset | **Full Director, Docking & Signaling Controls** |
 | PNG / JPEG Export (with embedded DPI) | Up to 300 DPI (subtle corner watermark) | **Watermark-Free + 4K Transparent PNG** |
 | 600 DPI Lossless TIFF & Editable Vector SVG | — | ✅ |
 | Multi-Panel Figure Templates | — | ✅ |
-
-👉 **[Download on Microsoft Store](https://apps.microsoft.com/detail/9PG4MVLN9B89)** or **[Try the Live Web Demo](https://yuannchan.github.io/Molis/app/)** directly in your browser.
 
 ---
 
 ## Local-First Privacy
 
-All local `.pdb`, `.cif`, and `.mmcif` files, annotations, and exported figures are processed strictly on your device and are **never uploaded to any developer server**. Safe for unpublished manuscripts and confidential structures. See the full [Privacy Policy](https://yuannchan.github.io/Molis/privacy-policy.html).
+All local structure files, annotations, and exported figures are processed strictly on your device and are **never uploaded to any developer server**. Safe for unpublished manuscripts and confidential structures. See the full [Privacy Policy](./PRIVACY.md).
 
 ## Feedback & Bug Reports
 
@@ -94,15 +102,15 @@ Have a feature request, journal template idea, or bug report? Please open an [Is
 
 ## 中文简介
 
-**Molis Molecular** 是一款面向生命科学学者与研究生的现代分子结构可视化与论文制图工作室——将 Lightroom 的光影质感与 Figma 的自由标注引入三维分子结构展示，**无需编写 PyMOL 命令或脚本**，三步直出出版级蛋白结构插图。
+**Molis Molecular** 是一款面向生命科学学者与研究生的现代分子结构可视化与论文制图工作室——将摄影级光影质感与自由标注引入三维分子结构展示，**无需编写脚本命令**，三步直出出版级蛋白结构插图。
 
-- **在线试玩（免安装）**：https://yuannchan.github.io/Molis/app/
-- **官方主页**：https://yuannchan.github.io/Molis/
+- **全平台最新安装包下载（Windows / macOS / Android）**：https://github.com/yuannchan/Molis/releases/latest
 - **Windows 微软商店正版下载**：https://apps.microsoft.com/detail/9PG4MVLN9B89
-- **爱发电官方主页（macOS / 离线 Pro 永久授权码购买与支持）**：https://afdian.com/a/yuannchan
-- **定价**：免费版功能完整；**Molis Pro 一次性买断仅 ¥12（$1.99 USD）**，永久去水印并解锁 600 DPI 无损 TIFF、Illustrator 可编辑矢量 SVG、4K 透明底与全部 21 套科研渲染风格、22 套精选色板。
-- **隐私安全**：100% 本地内存处理，未发表的结构文件绝不上传任何服务器。
+- **爱发电官方主页（Pro 永久授权码购买与支持）**：https://afdian.com/a/yuannchan
+- **v0.3.0 核心升级**：Windows 端全面切换全新原生硬件光追引擎（安装包仅约 5 MB），支持瓷釉/暖陶/翠玉/拉丝金属/手绘等高阶材质与「剧场模式」受体对接与信号动画；同步提供 macOS（Apple Silicon + Intel）与 Android 正式签名版。
+- **定价**：免费版功能完整；**Molis Pro 一次性买断仅 ¥12（$1.99 USD）**，永久去水印并解锁 600 DPI 无损 TIFF、Illustrator 可编辑矢量 SVG、4K 透明底、完整剧场导演台与全部科研渲染风格及色板。
+- **隐私安全**：100% 本地处理，未发表的结构文件绝不上传任何服务器。详见 [隐私政策](./PRIVACY.md)。
 
 ---
 
-*Note: This repository hosts the official website, live web demo, release notes, and issue tracker for Molis Molecular. Molis Molecular is proprietary software (© 2026 yuannchan).*
+*Note: This repository hosts the official releases, documentation, and issue tracker for Molis Molecular. Molis Molecular is proprietary software (© 2026 yuannchan).*
