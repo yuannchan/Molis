@@ -1,39 +1,24 @@
-﻿<!doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Molis Molecular — Modern Molecular Visualization & Publication Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Molis Molecular — 三维分子可视化与论文制图工作室</title>
     <meta
       name="description"
-      content="Publication-grade protein figures in three intuitive steps. Lightroom meets Figma for 3D molecular structures — no PyMOL commands or scripting required."
+      content="Molis Molecular v0.3.0 — 现代三维分子结构可视化与论文制图工作室，无需脚本，三步直出出版级蛋白插图与分子短片。"
     />
-    <meta property="og:title" content="Molis Molecular — Modern Molecular Visualization Studio" />
-    <meta
-      property="og:description"
-      content="Publication-grade protein figures in three intuitive steps. No PyMOL syntax or scripting required."
-    />
-    <meta property="og:image" content="https://yuannchan.github.io/Molis/assets/screenshots/shot1-hero-complex.png" />
-    <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="./assets/icon.png" />
     <style>
       :root {
-        --bg: #fafaf9;
-        --surface: #ffffff;
-        --ink: #0f172a;
-        --ink-secondary: #475569;
-        --ink-muted: #64748b;
-        --border: #e2e8f0;
-        --border-subtle: #f1f5f9;
-        --accent: #0f172a;
-        --accent-hover: #1e293b;
-        --blue: #2563eb;
-        --blue-soft: #eff6ff;
-        --radius-lg: 20px;
-        --radius-md: 14px;
-        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-        --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
-        --shadow-lg: 0 28px 64px -16px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+        --bg: #ffffff;
+        --bg-alt: #f5f5f7;
+        --ink: #1d1d1f;
+        --ink-2: #6e6e73;
+        --ink-3: #86868b;
+        --line: rgba(0, 0, 0, 0.08);
+        --line-strong: rgba(0, 0, 0, 0.16);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       * {
@@ -42,16 +27,18 @@
 
       html {
         scroll-behavior: smooth;
+        background: var(--bg);
       }
 
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC",
-          "Microsoft YaHei", sans-serif;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "PingFang SC", "Microsoft YaHei", sans-serif;
         color: var(--ink);
         background: var(--bg);
-        line-height: 1.65;
+        line-height: 1.5;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
 
       a {
@@ -59,435 +46,746 @@
         text-decoration: none;
       }
 
-      /* Navigation */
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* ─── Navigation (Apple Clean White Glass) ───────────────────── */
       .nav {
         position: sticky;
         top: 0;
-        z-index: 40;
-        background: rgba(250, 250, 249, 0.84);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid var(--line);
       }
 
       .nav-inner {
-        max-width: 1120px;
+        max-width: 1080px;
         margin: 0 auto;
-        padding: 14px 24px;
+        padding: 0 28px;
+        height: 54px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 20px;
       }
 
       .brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         font-weight: 700;
-        font-size: 17px;
+        font-size: 16px;
         letter-spacing: -0.02em;
       }
 
       .brand img {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        box-shadow: var(--shadow-sm);
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 24px;
-        font-size: 14px;
-        color: var(--ink-secondary);
+        gap: 32px;
+        font-size: 13.5px;
+        color: var(--ink-2);
       }
 
-      .nav-links a:hover {
+      .nav-links a {
+        transition: color 0.16s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
         color: var(--ink);
+        font-weight: 700;
       }
 
       .nav-actions {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
       }
 
-      .lang-btn {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--ink-secondary);
-        font-size: 13px;
-        font-weight: 500;
-        padding: 6px 12px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.15s ease;
-      }
-
-      .lang-btn:hover {
-        border-color: #cbd5e1;
-        color: var(--ink);
-      }
-
-      .btn {
+      .pill-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 6px;
+        padding: 8px 18px;
+        border-radius: 980px;
+        font-size: 13.5px;
         font-weight: 600;
-        font-size: 14px;
-        padding: 10px 18px;
-        border-radius: 10px;
-        transition: all 0.16s ease;
-        cursor: pointer;
+        letter-spacing: -0.01em;
         border: 1px solid transparent;
-        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease);
       }
 
-      .btn-primary {
-        background: var(--accent);
+      .pill-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .pill-dark {
+        background: var(--ink);
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
       }
 
-      .btn-primary:hover {
-        background: var(--accent-hover);
-        transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      .pill-dark:hover {
+        background: #333336;
       }
 
-      .btn-secondary {
-        background: var(--surface);
+      .pill-light {
+        background: #ffffff;
         color: var(--ink);
-        border-color: var(--border);
-        box-shadow: var(--shadow-sm);
+        border-color: var(--line-strong);
       }
 
-      .btn-secondary:hover {
-        border-color: #94a3b8;
-        transform: translateY(-1px);
+      .pill-light:hover {
+        background: var(--bg-alt);
       }
 
-      .btn-lg {
-        padding: 13px 24px;
-        font-size: 15px;
-        border-radius: 12px;
+      .pill-lg {
+        padding: 11px 24px;
+        font-size: 14.5px;
       }
 
-      /* Container */
-      .container {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 0 24px;
+      .lang-btn {
+        border: 1px solid var(--line-strong);
+        background: transparent;
+        color: var(--ink-2);
+        padding: 5px 11px;
+        border-radius: 980px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: border-color 0.16s ease, color 0.16s ease;
       }
 
-      /* Hero */
+      .lang-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      /* ─── Right-Edge Stage Dots (Desktop) ────────────────────────── */
+      .stage-dots {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .stage-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 980px;
+        border: none;
+        padding: 0;
+        background: rgba(29, 29, 31, 0.16);
+        cursor: pointer;
+        transition: height 0.35s var(--ease), background 0.25s ease;
+      }
+
+      .stage-dot.active {
+        height: 20px;
+        background: var(--ink);
+      }
+
+      /* ─── Stage 1: Pure-White Apple Hero ─────────────────────────── */
       .hero {
-        padding: 72px 0 48px;
+        padding: 28px 0 32px;
         text-align: center;
-        background: radial-gradient(60% 45% at 50% 0%, rgba(37, 99, 235, 0.06), transparent 70%);
+        background: var(--bg);
       }
 
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 14px;
-        border-radius: 999px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--ink-secondary);
-        margin-bottom: 22px;
-        box-shadow: var(--shadow-sm);
+      @keyframes gentleRise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      .pill-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #10b981;
+      .h-fx {
+        animation: gentleRise 0.75s var(--ease) both;
+      }
+      .h-d1 {
+        animation-delay: 0.06s;
+      }
+      .h-d2 {
+        animation-delay: 0.12s;
+      }
+      .h-d3 {
+        animation-delay: 0.18s;
       }
 
       .hero h1 {
-        margin: 0 auto 18px;
-        max-width: 820px;
-        font-size: clamp(34px, 5vw, 56px);
-        line-height: 1.12;
-        letter-spacing: -0.035em;
-        font-weight: 750;
+        margin: 0 auto 10px;
+        max-width: 780px;
+        font-size: clamp(36px, 4.6vw, 56px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        text-wrap: balance;
       }
 
-      .hero p {
-        margin: 0 auto 30px;
-        max-width: 640px;
-        font-size: clamp(16px, 2vw, 19px);
-        color: var(--ink-secondary);
+      .hero-sub {
+        margin: 0 auto 20px;
+        max-width: 520px;
+        font-size: clamp(15px, 1.5vw, 18px);
+        font-weight: 400;
+        color: var(--ink-2);
+        text-wrap: balance;
       }
 
       .hero-ctas {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
-        margin-bottom: 16px;
+        gap: 10px;
+        margin-bottom: 8px;
       }
 
       .hero-note {
-        font-size: 13px;
-        color: var(--ink-muted);
-        margin-bottom: 44px;
+        font-size: 12.5px;
+        color: var(--ink-3);
+        margin-bottom: 4px;
       }
 
-      .hero-frame {
-        border-radius: var(--radius-lg);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        padding: 10px;
-        box-shadow: var(--shadow-lg);
-        overflow: hidden;
+      /* Seamless Pure-White Multi-Structure Living Stage */
+      .hero-stage-wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 16px;
+        animation: gentleRise 0.9s var(--ease) 0.2s both;
       }
 
-      .hero-frame img {
-        display: block;
+      .hero-cinema {
+        position: relative;
         width: 100%;
-        height: auto;
-        border-radius: 12px;
-        cursor: zoom-in;
+        aspect-ratio: 16 / 9;
+        max-height: min(440px, 50vh);
+        margin: 0 auto;
+        background: #ffffff;
+        overflow: hidden;
+        user-select: none;
+        transition: opacity 0.45s var(--ease);
       }
 
-      /* Section */
-      section {
-        padding: 72px 0;
+      .hero-cinema.switching {
+        opacity: 0;
       }
 
-      .section-head {
-        text-align: center;
-        max-width: 680px;
-        margin: 0 auto 48px;
+      .hc-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #ffffff;
+        pointer-events: none;
       }
 
-      .eyebrow {
-        font-size: 12px;
+      .hc-style {
+        opacity: 0;
+        transition: opacity 0.85s var(--ease);
+        z-index: 1;
+      }
+
+      .hc-style.active {
+        opacity: 1;
+        z-index: 2;
+      }
+
+      .hc-spin {
+        opacity: 0;
+        z-index: 3;
+        will-change: opacity;
+        transform: translateZ(0);
+        transition: opacity 0.24s ease;
+      }
+
+      .hc-spin.active {
+        opacity: 1;
+      }
+
+      /* Clean Pure-White Callouts (Plain Halo -> Crisp White Pill) */
+      .hc-anno-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.48s var(--ease);
+      }
+
+      .hc-anno-layer.visible {
+        opacity: 1;
+      }
+
+      .hc-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .hc-leader {
+        fill: none;
+        stroke: rgba(29, 29, 31, 0.34);
+        stroke-width: 1.15;
+        stroke-linecap: round;
+        transition: stroke 0.6s var(--ease);
+      }
+
+      .hc-anno-layer.pill-mode .hc-leader {
+        stroke: rgba(29, 29, 31, 0.5);
+      }
+
+      .hc-tag {
+        position: absolute;
+        transform: translate(-50%, -50%) translateY(4px);
+        opacity: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 8px;
+        border-radius: 980px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid transparent;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 400;
+        white-space: nowrap;
+        transition: left 0.9s var(--ease), top 0.9s var(--ease),
+          background 0.55s var(--ease), border-color 0.55s var(--ease),
+          border-radius 0.55s var(--ease), padding 0.55s var(--ease),
+          box-shadow 0.55s var(--ease), opacity 0.45s var(--ease),
+          transform 0.55s var(--ease);
+      }
+
+      .hc-tag.shown {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+      }
+
+      .hc-swatch {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+
+      .hc-anno-layer.pill-mode .hc-tag {
+        background: #ffffff;
+        border-color: rgba(0, 0, 0, 0.12);
+        border-radius: 10px;
+        padding: 7px 14px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--blue);
-        margin-bottom: 10px;
+        box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.14);
       }
 
-      .section-head h2 {
-        margin: 0 0 12px;
-        font-size: clamp(26px, 3.5vw, 38px);
-        letter-spacing: -0.03em;
+      /* Single Quiet Live Caption (No clickable buttons!) */
+      .hc-caption {
+        margin-top: 10px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 13.5px;
+        color: var(--ink-2);
+        transition: opacity 0.28s ease;
+      }
+
+      .hc-caption.fade {
+        opacity: 0;
+      }
+
+      .hc-caption strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .hc-caption-sep {
+        color: var(--ink-3);
+      }
+
+      /* ─── Sections (Apple Alternating #FFFFFF / #F5F5F7) ─────────── */
+      section.band {
+        padding: 96px 0;
+        background: var(--bg);
+      }
+
+      section.band.alt {
+        background: var(--bg-alt);
+      }
+
+      .sec-head {
+        max-width: 600px;
+        margin: 0 auto 48px;
+        text-align: center;
+      }
+
+      .sec-head h2 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 700;
+        letter-spacing: -0.028em;
+        line-height: 1.14;
+        text-wrap: balance;
+      }
+
+      .sec-head p {
+        margin: 0;
+        font-size: 16px;
+        color: var(--ink-2);
+        text-wrap: balance;
+      }
+
+      .stagger {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+      }
+
+      .band.armed .stagger {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      .band.entered .stagger {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .band.entered .s1 {
+        transition-delay: 0.08s;
+      }
+      .band.entered .s2 {
+        transition-delay: 0.18s;
+      }
+      .band.entered .s3 {
+        transition-delay: 0.28s;
+      }
+
+      /* Stage 2: Metrics & 3-Step Clean Columns */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        padding-bottom: 60px;
+        margin-bottom: 60px;
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+      }
+
+      .metric-val {
+        font-size: clamp(22px, 2.3vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
         line-height: 1.2;
       }
 
-      .section-head p {
-        margin: 0;
-        color: var(--ink-secondary);
-        font-size: 16px;
+      .metric-lbl {
+        margin: 8px auto 0;
+        max-width: 260px;
+        font-size: 14px;
+        color: var(--ink-2);
+        text-wrap: balance;
       }
 
-      /* Steps grid */
-      .steps-grid {
+      .steps-rail {
+        height: 1px;
+        background: var(--line);
+        margin-bottom: 34px;
+        overflow: hidden;
+      }
+
+      .steps-rail-fill {
+        height: 100%;
+        width: 100%;
+        background: var(--ink);
+        transform-origin: left center;
+        transform: scaleX(1);
+        transition: transform 0.95s var(--ease) 0.12s;
+      }
+
+      .band.armed .steps-rail-fill {
+        transform: scaleX(0);
+      }
+
+      .band.entered .steps-rail-fill {
+        transform: scaleX(1);
+      }
+
+      .steps-cols {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        gap: 40px;
       }
 
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 28px;
-        box-shadow: var(--shadow-sm);
-        transition: box-shadow 0.2s ease, transform 0.2s ease;
-      }
-
-      .card:hover {
-        box-shadow: var(--shadow-md);
-        transform: translateY(-2px);
-      }
-
-      .step-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 9px;
-        background: var(--blue-soft);
-        color: var(--blue);
+      .step-num {
+        font-size: 13px;
         font-weight: 700;
-        font-size: 14px;
-        margin-bottom: 16px;
+        color: var(--ink-3);
+        margin-bottom: 10px;
       }
 
-      .card h3 {
-        margin: 0 0 10px;
+      .step-col h3 {
+        margin: 0 0 8px;
         font-size: 18px;
-        letter-spacing: -0.02em;
+        font-weight: 700;
       }
 
-      .card p {
+      .step-col p {
         margin: 0;
-        color: var(--ink-secondary);
         font-size: 14.5px;
+        color: var(--ink-2);
+        line-height: 1.6;
       }
 
-      /* Showcase Tabs */
+      /* Stage 3: Pure-White Workspace Showcase */
+      .tabs-center {
+        text-align: center;
+      }
+
       .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 24px;
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 980px;
+        background: var(--bg-alt);
+        margin-bottom: 28px;
       }
 
       .tab-btn {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--ink-secondary);
-        padding: 9px 16px;
-        border-radius: 999px;
-        font-size: 14px;
-        font-weight: 500;
+        border: none;
+        background: transparent;
+        color: var(--ink-2);
+        padding: 7px 18px;
+        border-radius: 980px;
+        font-size: 13.5px;
+        font-weight: 400;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background 0.2s var(--ease), color 0.2s ease;
       }
 
       .tab-btn.active {
-        background: var(--ink);
-        color: #ffffff;
-        border-color: var(--ink);
+        background: #ffffff;
+        color: var(--ink);
+        font-weight: 700;
+        box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.1);
       }
 
-      .gallery-frame {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 12px;
-        box-shadow: var(--shadow-md);
+      .print-frame {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.12);
+        transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
       }
 
-      .gallery-frame img {
-        display: none;
+      .band.armed .print-frame {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+      }
+
+      .band.entered .print-frame {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .print-frame img {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
-        border-radius: 12px;
+        height: 100%;
+        object-fit: contain;
+        background: #ffffff;
+        opacity: 0;
+        transform: scale(1.012);
+        pointer-events: none;
         cursor: zoom-in;
+        transition: opacity 0.42s var(--ease), transform 0.55s var(--ease);
       }
 
-      .gallery-frame img.active {
-        display: block;
+      .print-frame img.active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
       }
 
-      .gallery-caption {
+      /* Stage 4: Molecular Theater — Pure Borderless Auto-Loop Cinema (Auto-Pause Offscreen!) */
+      .theater-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+        max-width: 1020px;
+        margin: 0 auto;
+      }
+
+      .theater-piece {
+        transition: opacity 0.82s var(--ease), transform 0.82s var(--ease);
+      }
+
+      .theater-piece.armed-card {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      .theater-piece.entered-card {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .theater-title {
         text-align: center;
-        color: var(--ink-secondary);
-        font-size: 14px;
-        margin-top: 14px;
+        margin: 0 0 18px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
 
-      /* Pricing */
+      .theater-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #082433;
+        box-shadow: 0 28px 68px -28px rgba(0, 0, 0, 0.34);
+      }
+
+      .theater-screen.crimson {
+        background: #2e070f;
+      }
+
+      .theater-screen video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Stage 5: Pricing & Privacy */
       .pricing-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
-        max-width: 880px;
+        max-width: 840px;
         margin: 0 auto;
       }
 
       .price-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 32px;
+        background: var(--bg-alt);
+        border-radius: 22px;
+        padding: 36px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        box-shadow: var(--shadow-sm);
+        gap: 26px;
       }
 
       .price-card.featured {
-        border-color: var(--ink);
-        box-shadow: var(--shadow-md);
-        position: relative;
+        background: #ffffff;
+        border: 1.5px solid var(--ink);
+        box-shadow: 0 24px 56px -30px rgba(0, 0, 0, 0.14);
+      }
+
+      .price-name {
+        font-size: 18px;
+        font-weight: 700;
       }
 
       .price-tag {
-        font-size: 34px;
-        font-weight: 750;
-        letter-spacing: -0.03em;
-        margin: 12px 0 4px;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        margin: 8px 0 4px;
       }
 
       .price-sub {
-        font-size: 13.5px;
-        color: var(--ink-muted);
-        margin-bottom: 22px;
+        font-size: 14px;
+        color: var(--ink-2);
+        margin-bottom: 20px;
       }
 
       .check-list {
         list-style: none;
+        margin: 0;
         padding: 0;
-        margin: 0 0 28px;
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: 10px;
         font-size: 14.5px;
-        color: var(--ink-secondary);
+        color: var(--ink-2);
       }
 
       .check-list li {
         display: flex;
         align-items: flex-start;
-        gap: 10px;
+        gap: 9px;
       }
 
       .check-list li::before {
         content: "✓";
-        color: #10b981;
         font-weight: 700;
-        flex-shrink: 0;
+        color: var(--ink);
       }
 
-      /* Privacy band */
-      .privacy-band {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 36px;
+      .privacy-strip {
+        max-width: 840px;
+        margin: 52px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        box-shadow: var(--shadow-sm);
+        gap: 16px;
       }
 
-      .privacy-band h3 {
-        margin: 0 0 6px;
-        font-size: 20px;
-        letter-spacing: -0.02em;
+      .privacy-strip h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
       }
 
-      .privacy-band p {
+      .privacy-strip p {
         margin: 0;
-        color: var(--ink-secondary);
-        max-width: 640px;
-        font-size: 14.5px;
+        font-size: 14px;
+        color: var(--ink-2);
       }
 
-      /* Footer */
       footer {
-        border-top: 1px solid var(--border);
-        padding: 36px 0 48px;
-        color: var(--ink-muted);
-        font-size: 13.5px;
+        background: var(--bg-alt);
+        border-top: 1px solid var(--line);
+        padding: 32px 0 40px;
+        font-size: 13px;
+        color: var(--ink-3);
       }
 
       .footer-inner {
@@ -500,24 +798,24 @@
 
       .footer-links {
         display: flex;
-        gap: 20px;
+        flex-wrap: wrap;
+        gap: 22px;
       }
 
       .footer-links a:hover {
         color: var(--ink);
       }
 
-      /* Lightbox */
       .lightbox {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.86);
-        backdrop-filter: blur(6px);
+        z-index: 120;
+        background: rgba(0, 0, 0, 0.86);
+        backdrop-filter: blur(8px);
         display: none;
         align-items: center;
         justify-content: center;
         padding: 24px;
-        z-index: 100;
         cursor: zoom-out;
       }
 
@@ -526,22 +824,100 @@
       }
 
       .lightbox img {
-        max-width: 96vw;
+        max-width: 95vw;
         max-height: 92vh;
-        border-radius: 12px;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+        border-radius: 14px;
       }
 
-      @media (max-width: 860px) {
-        .steps-grid,
-        .pricing-grid {
-          grid-template-columns: 1fr;
+      /* ─── Mobile Portrait (390×844 Spotless) ─────────────────────── */
+      @media (max-width: 900px) {
+        .stage-dots {
+          display: none;
         }
+      }
+
+      @media (max-width: 820px) {
         .nav-links {
           display: none;
         }
+        .container,
+        .nav-inner {
+          padding: 0 20px;
+        }
+        .nav .pill-btn {
+          padding: 6px 13px;
+          font-size: 12.5px;
+        }
         .hero {
-          padding-top: 48px;
+          padding: 34px 0 40px;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+        .hero-sub {
+          font-size: 15px;
+          margin-bottom: 18px;
+        }
+        .hero-ctas {
+          flex-direction: column;
+          max-width: 300px;
+          margin: 0 auto 10px;
+        }
+        .pill-lg {
+          width: 100%;
+          padding: 10px 18px;
+          font-size: 14px;
+        }
+        .hero-stage-wrap {
+          padding: 0 8px;
+        }
+        .hero-cinema {
+          aspect-ratio: 4 / 3;
+          max-height: none;
+        }
+        .hc-tag {
+          padding: 3px 6px;
+          font-size: 10px;
+          gap: 4px;
+        }
+        .hc-swatch {
+          width: 5px;
+          height: 5px;
+        }
+        .hc-anno-layer.pill-mode .hc-tag {
+          padding: 4px 8px;
+          border-radius: 7px;
+        }
+        .hc-caption {
+          font-size: 12.5px;
+        }
+        section.band {
+          padding: 64px 0;
+        }
+        .metrics {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding-bottom: 40px;
+          margin-bottom: 40px;
+        }
+        .steps-cols,
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .print-frame,
+        .theater-screen {
+          border-radius: 14px;
+        }
+        .theater-stack {
+          gap: 44px;
+        }
+        .theater-title {
+          font-size: 17px;
+          margin-bottom: 12px;
+        }
+        .price-card {
+          padding: 26px 22px;
         }
       }
     </style>
@@ -549,266 +925,356 @@
   <body>
     <header class="nav">
       <div class="nav-inner">
-        <a class="brand" href="#">
-          <img src="./assets/icon.png" alt="Molis Molecular Icon" />
+        <a class="brand" href="#top">
+          <img src="./assets/icon.png" alt="Molis" />
           <span>Molis</span>
         </a>
-        <nav class="nav-links">
-          <a href="#workflow" data-i18n="nav_workflow">Workflow</a>
-          <a href="#showcase" data-i18n="nav_showcase">Gallery</a>
-          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#workflow" data-stage="1" data-i18n="nav_wf">工作流</a>
+          <a href="#interface" data-stage="2" data-i18n="nav_ui">界面</a>
+          <a href="#theater" data-stage="3" data-i18n="nav_th">分子剧场</a>
+          <a href="#pricing" data-stage="4" data-i18n="nav_pr">版本</a>
         </nav>
         <div class="nav-actions">
-          <button class="lang-btn" id="langToggle" type="button">中文</button>
+          <button class="lang-btn" id="langToggle" type="button">EN</button>
           <a
-            class="btn btn-primary"
+            class="pill-btn pill-dark"
             href="https://apps.microsoft.com/detail/9PG4MVLN9B89"
             target="_blank"
             rel="noopener"
             data-i18n="nav_store"
           >
-            Microsoft Store
+            微软商店
           </a>
         </div>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="container">
-          <div class="pill">
-            <span class="pill-dot"></span>
-            <span data-i18n="hero_badge">Windows · macOS · Android · v0.3.0</span>
+    <div class="stage-dots" id="stageDots" aria-label="Sections">
+      <button class="stage-dot active" data-go="top" type="button" aria-label="Hero"></button>
+      <button class="stage-dot" data-go="workflow" type="button" aria-label="Workflow"></button>
+      <button class="stage-dot" data-go="interface" type="button" aria-label="Interface"></button>
+      <button class="stage-dot" data-go="theater" type="button" aria-label="Theater"></button>
+      <button class="stage-dot" data-go="pricing" type="button" aria-label="Pricing"></button>
+    </div>
+
+    <!-- Stage 1: Pure-White Multi-Structure 360° Living Hero -->
+    <section class="hero stage-sec" id="top" data-stage="0">
+      <div class="container">
+        <h1 class="h-fx" data-i18n="hero_title">三维分子，本该如此。</h1>
+        <p class="hero-sub h-fx h-d1" data-i18n="hero_sub">
+          无需脚本，三步直出出版级蛋白插图。
+        </p>
+        <div class="hero-ctas h-fx h-d2" id="download">
+          <a
+            class="pill-btn pill-dark pill-lg"
+            href="https://apps.microsoft.com/detail/9PG4MVLN9B89"
+            target="_blank"
+            rel="noopener"
+            data-i18n="cta_store"
+          >
+            微软商店下载 (Windows)
+          </a>
+          <a
+            class="pill-btn pill-light pill-lg"
+            href="https://github.com/yuannchan/Molis/releases/latest"
+            target="_blank"
+            rel="noopener"
+            data-i18n="cta_rel"
+          >
+            下载全平台版 (Win / macOS / Android)
+          </a>
+        </div>
+        <div class="hero-note h-fx h-d3" data-i18n="hero_note">
+          轻量安装 · 免费版开箱即用 · 纯本地运行
+        </div>
+      </div>
+
+      <!-- Bright 1080p Pure-White Multi-Structure Auto-Cycle Stage -->
+      <div class="hero-stage-wrap">
+        <div class="hero-cinema" id="heroCinema">
+          <img class="hc-layer hc-style active" id="hcStyle0" src="./assets/hero/4hhb_porcelain.webp" alt="Porcelain" />
+          <img class="hc-layer hc-style" id="hcStyle1" src="./assets/hero/4hhb_gypsum.webp" alt="White Gypsum" />
+          <img class="hc-layer hc-style" id="hcStyle2" src="./assets/hero/4hhb_ink.webp" alt="Editorial Ink" />
+          <img class="hc-layer hc-style" id="hcStyle3" src="./assets/hero/4hhb_clay.webp" alt="Warm Clay" />
+
+          <video
+            class="hc-layer hc-spin"
+            id="hcSpin0"
+            src="./assets/vid/hero_4hhb_360.mp4?v=60"
+            poster="./assets/hero/4hhb_porcelain.webp"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+          ></video>
+          <video
+            class="hc-layer hc-spin"
+            id="hcSpin1"
+            src="./assets/vid/hero_5uiw_360.mp4?v=60"
+            poster="./assets/hero/5uiw_porcelain.webp"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+          ></video>
+          <video
+            class="hc-layer hc-spin"
+            id="hcSpin2"
+            src="./assets/vid/hero_1ubq_360.mp4?v=60"
+            poster="./assets/hero/1ubq_porcelain.webp"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+          ></video>
+
+          <!-- Live Dynamic Annotations per Structure -->
+          <div class="hc-anno-layer" id="hcAnnoLayer">
+            <svg class="hc-svg" id="hcSvg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+              <line class="hc-leader" id="hcLine0" x1="510" y1="168" x2="220" y2="168"></line>
+              <line class="hc-leader" id="hcLine1" x1="785" y1="210" x2="1040" y2="180"></line>
+              <line class="hc-leader" id="hcLine2" x1="455" y1="490" x2="225" y2="520"></line>
+              <line class="hc-leader" id="hcLine3" x1="716" y1="485" x2="1040" y2="525"></line>
+              <circle id="hcDot0" cx="510" cy="168" r="3.8" fill="#2e9d76" stroke="#ffffff" stroke-width="2"></circle>
+              <circle id="hcDot1" cx="785" cy="210" r="3.8" fill="#2f74b5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle id="hcDot2" cx="455" cy="490" r="3.8" fill="#d99f2b" stroke="#ffffff" stroke-width="2"></circle>
+              <circle id="hcDot3" cx="716" cy="485" r="3.8" fill="#d95b38" stroke="#ffffff" stroke-width="2"></circle>
+            </svg>
+
+            <div class="hc-tag" id="hcTag0"><span class="hc-swatch" id="hcSw0"></span><span id="hcTxt0"></span></div>
+            <div class="hc-tag" id="hcTag1"><span class="hc-swatch" id="hcSw1"></span><span id="hcTxt1"></span></div>
+            <div class="hc-tag" id="hcTag2"><span class="hc-swatch" id="hcSw2"></span><span id="hcTxt2"></span></div>
+            <div class="hc-tag" id="hcTag3"><span class="hc-swatch" id="hcSw3"></span><span id="hcTxt3"></span></div>
           </div>
-          <h1 data-i18n="hero_title">Lightroom meets Figma for 3D molecular structures.</h1>
-          <p data-i18n="hero_sub">
-            Publication-grade protein figures in three intuitive steps. Built for researchers,
-            graduate students, and life-science teams — no PyMOL syntax or scripting required.
-          </p>
-          <div class="hero-ctas" id="download">
+        </div>
+
+        <!-- Single Quiet Live Status Caption (No selector buttons!) -->
+        <div class="hc-caption" id="hcCaption"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Metrics + 3-Step Workflow -->
+    <section class="band alt stage-sec" id="workflow" data-stage="1">
+      <div class="container">
+        <div class="metrics">
+          <div class="stagger">
+            <div class="metric-val" data-i18n="m1_t">自研内核</div>
+            <div class="metric-lbl" data-i18n="m1">轻量极速，大型复合物丝滑响应</div>
+          </div>
+          <div class="stagger s1">
+            <div class="metric-val" data-i18n="m2_t">创新分子光追</div>
+            <div class="metric-lbl" data-i18n="m2">首次将实时光追美学引入日常结构制图</div>
+          </div>
+          <div class="stagger s2">
+            <div class="metric-val" data-i18n="m3_t">出版级直出</div>
+            <div class="metric-lbl" data-i18n="m3">无需脚本，直接交付期刊印刷与矢量图</div>
+          </div>
+        </div>
+
+        <div class="sec-head stagger">
+          <h2 data-i18n="wf_t">三步直出论文插图</h2>
+          <p data-i18n="wf_s">每一步都直观可控、随时可逆。</p>
+        </div>
+
+        <div class="steps-rail" aria-hidden="true">
+          <div class="steps-rail-fill"></div>
+        </div>
+
+        <div class="steps-cols">
+          <div class="step-col stagger s1">
+            <div class="step-num">01</div>
+            <h3 data-i18n="s1_t">结构、叠加与相互作用</h3>
+            <p data-i18n="s1_d">拖入结构或输入 PDB 号，一键智能叠加与非共价键分析。</p>
+          </div>
+          <div class="step-col stagger s2">
+            <div class="step-num">02</div>
+            <h3 data-i18n="s2_t">自由标注图层</h3>
+            <p data-i18n="s2_d">自动锁定 3D 视角，点选残基加标并自由拖拽引导线。</p>
+          </div>
+          <div class="step-col stagger s3">
+            <div class="step-num">03</div>
+            <h3 data-i18n="s3_t">多图排版与印刷导出</h3>
+            <p data-i18n="s3_d">局部放大双联图、网格与三线表，直接导出期刊印刷格式。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Pure-White Workspace Showcase -->
+    <section class="band stage-sec" id="interface" data-stage="2">
+      <div class="container">
+        <div class="sec-head stagger">
+          <h2 data-i18n="ui_t">克制留白，让结构成为焦点</h2>
+          <p data-i18n="ui_s">纯白画布与清晰层级，点击可全屏放大。</p>
+        </div>
+
+        <div class="tabs-center stagger s1">
+          <div class="tabs" id="uiTabs">
+            <button class="tab-btn active" data-index="0" type="button" data-i18n="tab_0">
+              自由标注图层
+            </button>
+            <button class="tab-btn" data-index="1" type="button" data-i18n="tab_1">
+              纯白工作台
+            </button>
+          </div>
+        </div>
+
+        <div class="print-frame" id="uiStage">
+          <img
+            class="active"
+            data-shot="0"
+            src="./assets/screenshots/shot2-annotations.png"
+            alt="Molis Annotation Layers"
+            data-zoom
+          />
+          <img
+            data-shot="1"
+            src="./assets/screenshots/shot1-hero-complex.png"
+            alt="Molis Pure-White Workspace"
+            data-zoom
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Molecular Theater — Pure Borderless Auto-Looping Cinema (Pauses Automatically Offscreen!) -->
+    <section class="band alt stage-sec" id="theater" data-stage="3">
+      <div class="container">
+        <div class="sec-head stagger">
+          <h2 data-i18n="th_t">分子剧场</h2>
+          <p data-i18n="th_s">配体对接、受体激活与立体生物微环境，一键成片。</p>
+        </div>
+
+        <div class="theater-stack">
+          <article class="theater-piece" id="thCard1">
+            <h3 class="theater-title" data-i18n="th1_t">细胞膜受体与下游信号</h3>
+            <div class="theater-screen">
+              <video
+                id="thVid1"
+                src="./assets/vid/theater_signal.mp4"
+                poster="./assets/vid/theater_signal_poster.webp"
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                disablepictureinpicture
+              ></video>
+            </div>
+          </article>
+
+          <article class="theater-piece" id="thCard2">
+            <h3 class="theater-title" data-i18n="th2_t">血管微环境</h3>
+            <div class="theater-screen crimson">
+              <video
+                id="thVid2"
+                src="./assets/vid/theater_blood.mp4"
+                poster="./assets/vid/theater_blood_poster.webp"
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                disablepictureinpicture
+              ></video>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 5: Pricing & Local-First Privacy -->
+    <section class="band stage-sec" id="pricing" data-stage="4">
+      <div class="container">
+        <div class="sec-head stagger">
+          <h2 data-i18n="pr_t">免费版完整可用 · Pro 一次买断</h2>
+          <p data-i18n="pr_s">无订阅制，永久离线生效。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card stagger s1">
+            <div>
+              <div class="price-name" data-i18n="p_free">免费版</div>
+              <div class="price-tag">¥0</div>
+              <div class="price-sub" data-i18n="p_free_s">日常组会、课程与论文初稿</div>
+              <ul class="check-list">
+                <li data-i18n="pf_1">完整 3D 可视化、智能叠加与序列条</li>
+                <li data-i18n="pf_2">氢键、盐桥与疏水相互作用分析</li>
+                <li data-i18n="pf_3">自由拖拽标注图层与核心科研风格</li>
+                <li data-i18n="pf_4">最高 300 DPI PNG / JPEG 与三线表</li>
+              </ul>
+            </div>
             <a
-              class="btn btn-primary btn-lg"
-              href="https://apps.microsoft.com/detail/9PG4MVLN9B89"
-              target="_blank"
-              rel="noopener"
-              data-i18n="cta_store"
-            >
-              Get on Microsoft Store (Windows)
-            </a>
-            <a
-              class="btn btn-secondary btn-lg"
+              class="pill-btn pill-light"
               href="https://github.com/yuannchan/Molis/releases/latest"
               target="_blank"
               rel="noopener"
-              data-i18n="cta_mac"
+              data-i18n="cta_free"
             >
-              Download macOS / Win / Android
+              免费下载 v0.3.0
             </a>
           </div>
-          <div class="hero-note" data-i18n="hero_note">
-            Free Edition included · Pro Lifetime Upgrade $1.99 USD / ¥12 CNY · 100% Local-First
-          </div>
-          <div class="hero-frame">
-            <img
-              src="./assets/screenshots/shot1-hero-complex.png?v=5"
-              alt="Molis Molecular Workspace"
-              data-zoom
-            />
-          </div>
-        </div>
-      </section>
 
-      <section id="workflow">
-        <div class="container">
-          <div class="section-head">
-            <div class="eyebrow" data-i18n="wf_eyebrow">Three-Step Workflow</div>
-            <h2 data-i18n="wf_title">From raw PDB to journal-ready figure in minutes</h2>
-            <p data-i18n="wf_sub">
-              Every control is visual, reversible, and tuned for scientific clarity.
-            </p>
-          </div>
-          <div class="steps-grid">
-            <div class="card">
-              <div class="step-badge">1</div>
-              <h3 data-i18n="s1_title">Structure & Analysis</h3>
-              <p data-i18n="s1_desc">
-                Drop local .pdb / .cif files or fetch directly from RCSB. Apply curated porcelain-matte,
-                soft-ink, and studio-cover presets, run one-click Kabsch superposition, and visualize
-                H-bonds, salt bridges, and hydrophobic contacts.
-              </p>
-            </div>
-            <div class="card">
-              <div class="step-badge">2</div>
-              <h3 data-i18n="s2_title">Annotation Layers</h3>
-              <p data-i18n="s2_desc">
-                Automatically locks the 3D camera while labeling. Click any chain, residue, or ligand
-                to place crisp callouts with smart leader lines, then batch-style or toggle visibility
-                by category without PowerPoint workarounds.
-              </p>
-            </div>
-            <div class="card">
-              <div class="step-badge">3</div>
-              <h3 data-i18n="s3_title">Layout & Export</h3>
-              <p data-i18n="s3_desc">
-                Compose Overview + Zoomed Inset panels, 2×2 grids, and Figure + Three-Line Tables.
-                Export true embedded physical DPI: PNG, 600 DPI lossless TIFF, Illustrator-editable
-                vector SVG, and Word/Excel tables.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="showcase">
-        <div class="container">
-          <div class="section-head">
-            <div class="eyebrow" data-i18n="gal_eyebrow">Interface & Output</div>
-            <h2 data-i18n="gal_title">Designed for editorial clarity</h2>
-            <p data-i18n="gal_sub">
-              Click any tab to preview the studio workflow, or click the image to inspect full size.
-            </p>
-          </div>
-          <div class="tabs" id="galleryTabs">
-            <button class="tab-btn active" data-index="0" data-i18n="tab_0">
-              Structure & Interactions
-            </button>
-            <button class="tab-btn" data-index="1" data-i18n="tab_1">Annotation Layers</button>
-            <button class="tab-btn" data-index="2" data-i18n="tab_2">Multi-Panel Export</button>
-            <button class="tab-btn" data-index="3" data-i18n="tab_3">Studio Cover Preset</button>
-          </div>
-          <div class="gallery-frame" id="galleryFrame">
-            <img
-              class="active"
-              data-shot="0"
-              src="./assets/screenshots/shot1-hero-complex.png?v=5"
-              alt="Structure & Interactions"
-              loading="eager"
-              decoding="async"
-              data-zoom
-            />
-            <img
-              data-shot="1"
-              src="./assets/screenshots/shot2-annotations.png?v=3"
-              alt="Annotation Layers"
-              loading="eager"
-              decoding="async"
-              data-zoom
-            />
-            <img
-              data-shot="2"
-              src="./assets/screenshots/shot3-layout-export.png?v=3"
-              alt="Multi-Panel Export"
-              loading="eager"
-              decoding="async"
-              data-zoom
-            />
-            <img
-              data-shot="3"
-              src="./assets/screenshots/shot4-studio-cover.png?v=3"
-              alt="Studio Cover Preset"
-              loading="eager"
-              decoding="async"
-              data-zoom
-            />
-          </div>
-          <div class="gallery-caption" id="galleryCaption"></div>
-        </div>
-      </section>
-
-      <section id="pricing">
-        <div class="container">
-          <div class="section-head">
-            <div class="eyebrow" data-i18n="pr_eyebrow">Simple Pricing</div>
-            <h2 data-i18n="pr_title">Generous Free Edition · One-Time Pro</h2>
-            <p data-i18n="pr_sub">No subscriptions. Pay once on Microsoft Store, own it forever.</p>
-          </div>
-          <div class="pricing-grid">
-            <div class="price-card">
-              <div>
-                <h3 style="margin: 0" data-i18n="p_free_name">Free Edition</h3>
-                <div class="price-tag">$0</div>
-                <div class="price-sub" data-i18n="p_free_sub">
-                  Great for lab meetings, coursework & drafts
-                </div>
-                <ul class="check-list">
-                  <li data-i18n="pf_1">Full 3D visualization & Kabsch alignment</li>
-                  <li data-i18n="pf_2">H-bond, salt bridge & hydrophobic analysis</li>
-                  <li data-i18n="pf_3">Draggable annotation layers & sequence bar</li>
-                  <li data-i18n="pf_4">5 core scientific render styles & color palettes</li>
-                  <li data-i18n="pf_5">Up to 300 DPI PNG / JPEG export & CSV tables</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="price-card featured">
-              <div>
-                <h3 style="margin: 0">Molis Pro</h3>
-                <div class="price-tag">$1.99 <span style="font-size: 16px; font-weight: 500; color: var(--ink-muted)">/ ¥12</span></div>
-                <div class="price-sub" data-i18n="p_pro_sub">
-                  One-time lifetime unlock via Microsoft Store (Windows) or Afdian (macOS / Offline Key)
-                </div>
-                <ul class="check-list">
-                  <li data-i18n="pp_1">Permanently removes export watermarks</li>
-                  <li data-i18n="pp_2">600 DPI lossless 24-bit RGB TIFF for journal print</li>
-                  <li data-i18n="pp_3">Adobe Illustrator-editable vector SVG & 4K transparent PNG</li>
-                  <li data-i18n="pp_4">All curated scientific styles, palettes & Theater Mode</li>
-                  <li data-i18n="pp_5">Multi-panel layout templates & Ray Studio 60fps video capture</li>
-                </ul>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 8px">
-                <a
-                  class="btn btn-primary"
-                  href="https://apps.microsoft.com/detail/9PG4MVLN9B89"
-                  target="_blank"
-                  rel="noopener"
-                  data-i18n="cta_store_short"
-                >
-                  Get on Microsoft Store
-                </a>
-                <a
-                  class="btn btn-secondary"
-                  href="https://afdian.com/a/yuannchan"
-                  target="_blank"
-                  rel="noopener"
-                  data-i18n="cta_afdian"
-                >
-                  Support / Pro Key on Afdian (爱发电)
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section style="padding-top: 16px">
-        <div class="container">
-          <div class="privacy-band">
+          <div class="price-card featured stagger s2">
             <div>
-              <h3 data-i18n="priv_title">Local-First Privacy for Unpublished Structures</h3>
-              <p data-i18n="priv_desc">
-                Your .pdb and .cif files are processed strictly in local memory on your device and
-                are never uploaded to any developer server. Safe for confidential manuscripts and
-                unpublished crystal/cryo-EM structures.
-              </p>
+              <div class="price-name">Molis Pro</div>
+              <div class="price-tag">
+                ¥12 <span style="font-size: 16px; font-weight: 400; color: var(--ink-3)">/ $1.99</span>
+              </div>
+              <div class="price-sub" data-i18n="p_pro_s">一次买断，永久离线使用</div>
+              <ul class="check-list">
+                <li data-i18n="pp_1">无水印导出 + 4K 透明底 PNG</li>
+                <li data-i18n="pp_2">600 DPI 无损 TIFF 与可编辑矢量 SVG</li>
+                <li data-i18n="pp_3">完整分子剧场、3D 生物场景与录像导出</li>
+                <li data-i18n="pp_4">全部材质色板与多图期刊拼版模板</li>
+              </ul>
             </div>
-            <a class="btn btn-secondary" href="./privacy-policy.html" data-i18n="priv_btn">
-              Read Privacy Policy
-            </a>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <a
+                class="pill-btn pill-dark"
+                href="https://apps.microsoft.com/detail/9PG4MVLN9B89"
+                target="_blank"
+                rel="noopener"
+                data-i18n="cta_ms"
+              >
+                微软商店获取 (Windows)
+              </a>
+              <a
+                class="pill-btn pill-light"
+                href="https://afdian.com/a/yuannchan"
+                target="_blank"
+                rel="noopener"
+                data-i18n="cta_af"
+              >
+                爱发电获取离线授权码 (macOS / 通用)
+              </a>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+
+        <div class="privacy-strip stagger s3">
+          <div>
+            <h3 data-i18n="priv_t">纯本地运行，保护未发表结构隐私</h3>
+            <p data-i18n="priv_d">所有结构文件仅在本机处理，绝不上传至任何服务器。</p>
+          </div>
+          <a class="pill-btn pill-light" href="./privacy-policy.html" data-i18n="priv_btn">隐私政策</a>
+        </div>
+      </div>
+    </section>
 
     <footer>
       <div class="container footer-inner">
-        <div>© 2026 Molis Molecular by yuannchan</div>
+        <div>© 2026 Molis Molecular · yuannchan</div>
         <div class="footer-links">
-          <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89" target="_blank" rel="noopener">
-            Microsoft Store
-          </a>
-          <a href="https://afdian.com/a/yuannchan" target="_blank" rel="noopener">爱发电 (Afdian)</a>
+          <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="https://github.com/yuannchan/Molis/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+          <a href="https://afdian.com/a/yuannchan" target="_blank" rel="noopener">爱发电</a>
           <a href="https://github.com/yuannchan/Molis" target="_blank" rel="noopener">GitHub</a>
-          <a href="./privacy-policy.html" data-i18n="foot_priv">Privacy</a>
+          <a href="./privacy-policy.html" data-i18n="foot_priv">隐私政策</a>
         </div>
       </div>
     </footer>
@@ -819,153 +1285,443 @@
 
     <script>
       const I18N = {
-        en: {
-          toggle: "中文",
-          nav_workflow: "Workflow",
-          nav_showcase: "Gallery",
-          nav_pricing: "Pricing",
-          nav_store: "Microsoft Store",
-          hero_badge: "Windows · macOS · Android · v0.3.0",
-          hero_title: "Lightroom meets Figma for 3D molecular structures.",
-          hero_sub:
-            "Publication-grade protein figures in three intuitive steps. Built for researchers, graduate students, and life-science teams — no PyMOL syntax or scripting required.",
-          cta_store: "Get on Microsoft Store (Windows)",
-          cta_mac: "Download macOS / Win / Android",
-          hero_note:
-            "Free Edition included · Pro Lifetime Upgrade $1.99 USD / ¥12 CNY · 100% Local-First",
-          wf_eyebrow: "Three-Step Workflow",
-          wf_title: "From raw PDB to journal-ready figure in minutes",
-          wf_sub: "Every control is visual, reversible, and tuned for scientific clarity.",
-          s1_title: "Structure & Analysis",
-          s1_desc:
-            "Drop local .pdb / .cif files or fetch directly from RCSB. Apply curated porcelain-matte, soft-ink, and studio-cover presets, run one-click Kabsch superposition, and visualize H-bonds, salt bridges, and hydrophobic contacts.",
-          s2_title: "Annotation Layers",
-          s2_desc:
-            "Automatically locks the 3D camera while labeling. Click any chain, residue, or ligand to place crisp callouts with smart leader lines, then batch-style or toggle visibility by category without PowerPoint workarounds.",
-          s3_title: "Layout & Export",
-          s3_desc:
-            "Compose Overview + Zoomed Inset panels, 2×2 grids, and Figure + Three-Line Tables. Export true embedded physical DPI: PNG, 600 DPI lossless TIFF, Illustrator-editable vector SVG, and Word/Excel tables.",
-          gal_eyebrow: "Interface & Output",
-          gal_title: "Designed for editorial clarity",
-          gal_sub:
-            "Click any tab to preview the studio workflow, or click the image to inspect full size.",
-          tab_0: "Structure & Interactions",
-          tab_1: "Annotation Layers",
-          tab_2: "Theater Mode & Layout",
-          tab_3: "Studio Cover Preset",
-          pr_eyebrow: "Simple Pricing",
-          pr_title: "Generous Free Edition · One-Time Pro",
-          pr_sub: "No subscriptions. Pay once on Microsoft Store, own it forever.",
-          p_free_name: "Free Edition",
-          p_free_sub: "Great for lab meetings, coursework & drafts",
-          pf_1: "Full 3D visualization & Kabsch alignment",
-          pf_2: "H-bond, salt bridge & hydrophobic analysis",
-          pf_3: "Draggable annotation layers & sequence bar",
-          pf_4: "5 core scientific render styles & color palettes",
-          pf_5: "Up to 300 DPI PNG / JPEG export & CSV tables",
-          p_pro_sub: "One-time lifetime unlock via Microsoft Store (Windows) or Afdian (macOS / Offline Key)",
-          pp_1: "Permanently removes export watermarks",
-          pp_2: "600 DPI lossless 24-bit RGB TIFF for journal print",
-          pp_3: "Adobe Illustrator-editable vector SVG & 4K transparent PNG",
-          pp_4: "All curated scientific styles, palettes & Theater Mode",
-          pp_5: "Multi-panel layout templates & Pro Ray Studio 3D bio-scenes (Bloodstream / Cell Surface)",
-          cta_store_short: "Get on Microsoft Store",
-          cta_afdian: "Get Offline Pro Key on Afdian (爱发电)",
-          priv_title: "Local-First Privacy for Unpublished Structures",
-          priv_desc:
-            "Your .pdb and .cif files are processed strictly in local memory on your device and are never uploaded to any developer server. Safe for confidential manuscripts and unpublished crystal/cryo-EM structures.",
-          priv_btn: "Read Privacy Policy",
-          foot_priv: "Privacy",
-          captions: [
-            "Step 1: Curated porcelain-matte aesthetics, translucent surfaces, and point-and-click interaction analysis.",
-            "Step 2: Locked 3D camera with draggable callouts, clean leader lines, and category visibility controls.",
-            "Step 3: Multi-panel publication layouts, true physical DPI export, and hardware ray-traced Molecular Theater.",
-            "Studio Cover lighting preset with analytical spheres, soft depth cueing, and high-contrast silhouette ink.",
-          ],
-        },
         zh: {
           toggle: "EN",
-          nav_workflow: "工作流",
-          nav_showcase: "界面预览",
-          nav_pricing: "版本与定价",
+          nav_wf: "工作流",
+          nav_ui: "界面",
+          nav_th: "分子剧场",
+          nav_pr: "版本",
           nav_store: "微软商店",
-          hero_badge: "支持 Windows · macOS · Android · v0.3.0",
-          hero_title: "为三维分子结构打造的 Lightroom × Figma",
-          hero_sub:
-            "现代、精致的分子结构可视化与论文制图工作室。无需编写 PyMOL 命令或脚本，三步直出出版级蛋白结构插图。",
-          cta_store: "前往微软商店下载 (Windows)",
-          cta_mac: "下载 macOS / Win / Android 安装包",
-          hero_note: "免费版开箱即用 · Pro 一次性买断仅 ¥12 / $1.99 · 100% 本地运行不上传数据",
-          wf_eyebrow: "三步工作流",
-          wf_title: "从原始 PDB 到出版级插图，只需几分钟",
-          wf_sub: "所有操作所见即所得，专为生命科学学者与研究生打磨。",
-          s1_title: "结构与分析",
-          s1_desc:
-            "拖入本地 .pdb / .cif 文件或输入 PDB ID 在线拉取。内置白瓷哑光、柔光墨线、封面棚拍等科研预设，支持一键 Kabsch 叠加对齐与氢键/盐桥/疏水接触可视化分析。",
-          s2_title: "标注图层",
-          s2_desc:
-            "切入标注模式自动锁定 3D 视角。点击蛋白链、残基或配体直接生成标签，拖拽至留白处自动连接细引导线，按类别一键统一字号、配色与显隐。",
-          s3_title: "排版与导出",
-          s3_desc:
-            "内置整体+局部放大双联图、2×2 网格及结构图+三线表版式。原生写入物理 DPI，支持高清 PNG、600 DPI 无损 TIFF、Illustrator 可编辑 SVG 及 Word/Excel 表格。",
-          gal_eyebrow: "界面与成图效果",
-          gal_title: "克制、现代的期刊视觉美学",
-          gal_sub: "点击标签切换预览，点击图片可放大查看全尺寸细节。",
-          tab_0: "结构与相互作用",
-          tab_1: "标注图层",
-          tab_2: "多图排版与剧场",
-          tab_3: "封面棚拍预设",
-          pr_eyebrow: "透明定价",
-          pr_title: "免费版功能完整 · Pro 一次性买断",
-          pr_sub: "无订阅制。Windows 可通过微软商店买断，macOS 及离线版可通过爱发电获取永久授权码。",
-          p_free_name: "免费版",
-          p_free_sub: "日常组会、课程作业与初稿制图完全够用",
-          pf_1: "完整 3D 渲染与多结构 Kabsch 叠加对齐",
-          pf_2: "氢键、盐桥与疏水相互作用可视化分析",
-          pf_3: "自由拖拽标注图层与联动氨基酸序列条",
-          pf_4: "5 套核心科研渲染风格与精选学术色板",
-          pf_5: "最高 300 DPI PNG / JPEG 导出与三线表",
-          p_pro_sub: "Windows 微软商店买断，或通过爱发电购买 macOS / 通用离线永久授权码",
-          pp_1: "永久去除导出图片水印",
-          pp_2: "600 DPI 印刷级无损 24-bit RGB TIFF",
-          pp_3: "Adobe Illustrator 可编辑矢量 SVG 与 4K 透明底 PNG",
-          pp_4: "解锁全部科研风格色板与完整分子剧场导演台",
-          pp_5: "多图高级拼版模板与光追影棚 Pro 生物场景（血管漂浮 / 细胞表面）",
-          cta_store_short: "前往微软商店获取 (Windows)",
-          cta_afdian: "通过爱发电获取 Pro 永久授权码 (macOS / 通用)",
-          priv_title: "本地优先，守护未发表结构数据隐私",
-          priv_desc:
-            "您打开的所有 .pdb 与 .cif 结构文件均仅在设备本地内存中处理，绝不上传至任何开发者服务器，可放心用于尚未发表的晶体与电镜结构。",
-          priv_btn: "查看隐私政策",
+          hero_title: "三维分子，本该如此。",
+          hero_sub: "无需脚本，三步直出出版级蛋白插图。",
+          cta_store: "微软商店下载 (Windows)",
+          cta_rel: "下载全平台版 (Win / macOS / Android)",
+          hero_note: "轻量安装 · 免费版开箱即用 · 纯本地运行",
+          styles: ["白瓷柔光", "素雅石膏", "博物手绘", "暖陶哑光"],
+          cap_anno: "自由标注",
+          cap_layout: "版式重排",
+          cap_spin: "360° 立体旋转",
+          m1_t: "自研内核",
+          m1: "轻量极速，大型复合物丝滑响应",
+          m2_t: "创新分子光追",
+          m2: "首次将实时光追美学引入日常结构制图",
+          m3_t: "出版级直出",
+          m3: "无需脚本，直接交付期刊印刷与矢量图",
+          wf_t: "三步直出论文插图",
+          wf_s: "每一步都直观可控、随时可逆。",
+          s1_t: "结构、叠加与相互作用",
+          s1_d: "拖入结构或输入 PDB 号，一键智能叠加与非共价键分析。",
+          s2_t: "自由标注图层",
+          s2_d: "自动锁定 3D 视角，点选残基加标并自由拖拽引导线。",
+          s3_t: "多图排版与印刷导出",
+          s3_d: "局部放大双联图、网格与三线表，直接导出期刊印刷格式。",
+          ui_t: "克制留白，让结构成为焦点",
+          ui_s: "纯白画布与清晰层级，点击可全屏放大。",
+          tab_0: "自由标注图层",
+          tab_1: "纯白工作台",
+          th_t: "分子剧场",
+          th_s: "配体对接、受体激活与立体生物微环境，一键成片。",
+          th1_t: "细胞膜受体与下游信号",
+          th2_t: "血管微环境",
+          pr_t: "免费版完整可用 · Pro 一次买断",
+          pr_s: "无订阅制，永久离线生效。",
+          p_free: "免费版",
+          p_free_s: "日常组会、课程与论文初稿",
+          pf_1: "完整 3D 可视化、智能叠加与序列条",
+          pf_2: "氢键、盐桥与疏水相互作用分析",
+          pf_3: "自由拖拽标注图层与核心科研风格",
+          pf_4: "最高 300 DPI PNG / JPEG 与三线表",
+          cta_free: "免费下载 v0.3.0",
+          p_pro_s: "一次买断，永久离线使用",
+          pp_1: "无水印导出 + 4K 透明底 PNG",
+          pp_2: "600 DPI 无损 TIFF 与可编辑矢量 SVG",
+          pp_3: "完整分子剧场、3D 生物场景与录像导出",
+          pp_4: "全部材质色板与多图期刊拼版模板",
+          cta_ms: "微软商店获取 (Windows)",
+          cta_af: "爱发电获取离线授权码 (macOS / 通用)",
+          priv_t: "纯本地运行，保护未发表结构隐私",
+          priv_d: "所有结构文件仅在本机处理，绝不上传至任何服务器。",
+          priv_btn: "隐私政策",
           foot_priv: "隐私政策",
-          captions: [
-            "第一步：白瓷哑光科研质感、半透明分子表面与可视化相互作用虚线分析。",
-            "第二步：锁定 3D 视角，自由拖拽标签并自动绘制细引导线，按类别统一管理。",
-            "第三步：交互式多图排版画布，支持真实物理 DPI 的 PNG / 600 DPI TIFF / 矢量 SVG 导出。",
-            "封面棚拍光影预设，支持解析级球棍渲染、柔和景深雾化与清晰轮廓墨线。",
-          ],
+        },
+        en: {
+          toggle: "中文",
+          nav_wf: "Workflow",
+          nav_ui: "Interface",
+          nav_th: "Theater",
+          nav_pr: "Editions",
+          nav_store: "Microsoft Store",
+          hero_title: "3D molecules, effortlessly clear.",
+          hero_sub: "Zero scripts. Three steps to publication figures.",
+          cta_store: "Get on Microsoft Store (Windows)",
+          cta_rel: "Download (Win / macOS / Android)",
+          hero_note: "Lightweight install · Free Edition included · Local-first",
+          styles: ["Porcelain Soft", "White Gypsum", "Editorial Ink", "Warm Clay"],
+          cap_anno: "Smart Annotations",
+          cap_layout: "Layout & Restyle",
+          cap_spin: "360° Turntable",
+          m1_t: "Custom Engine",
+          m1: "Lightweight, instant response even on large complexes",
+          m2_t: "Molecular Ray Tracing",
+          m2: "Real-time ray-traced aesthetics built for everyday figures",
+          m3_t: "Publication Ready",
+          m3: "Zero scripting — direct journal-grade & vector output",
+          wf_t: "Three steps to publication.",
+          wf_s: "Visual, reversible, zero command-line syntax.",
+          s1_t: "Structure, Alignment & Contacts",
+          s1_d: "Drop PDB/CIF or fetch by ID with one-click alignment and contact analysis.",
+          s2_t: "Draggable Annotation Layers",
+          s2_d: "Locks the 3D camera while placing callouts with clean leader lines.",
+          s3_t: "Multi-Panel Layout & Export",
+          s3_d: "Insets, grids, and three-line tables ready for journal submission.",
+          ui_t: "Quiet whitespace that puts structures first",
+          ui_s: "Pure white workspace. Click to inspect full size.",
+          tab_0: "Annotation Layers",
+          tab_1: "Workspace",
+          th_t: "Molecular Theater",
+          th_s: "Ligand docking, receptor activation, and 3D biological scenes.",
+          th1_t: "Cell-Membrane Receptor & Signaling",
+          th2_t: "Bloodstream Environment",
+          pr_t: "Generous Free Edition · One-Time Pro",
+          pr_s: "No subscriptions. Own it offline forever.",
+          p_free: "Free Edition",
+          p_free_s: "Lab meetings, coursework & drafts",
+          pf_1: "Full 3D visualization, alignment & sequence bar",
+          pf_2: "H-bond, salt bridge & hydrophobic contact analysis",
+          pf_3: "Draggable annotations & core scientific finishes",
+          pf_4: "Up to 300 DPI PNG / JPEG & three-line tables",
+          cta_free: "Download Free v0.3.0",
+          p_pro_s: "One-time unlock, 100% offline forever",
+          pp_1: "Watermark-free exports & 4K transparent PNG",
+          pp_2: "600 DPI lossless TIFF & editable vector SVG",
+          pp_3: "Full Molecular Theater, 3D bio-scenes & recording",
+          pp_4: "All finishes, palettes & multi-panel templates",
+          cta_ms: "Get on Microsoft Store (Windows)",
+          cta_af: "Offline Pro Key via Afdian (macOS / Universal)",
+          priv_t: "Local-First Privacy",
+          priv_d: "All structures stay strictly on your device and are never uploaded.",
+          priv_btn: "Privacy Policy",
+          foot_priv: "Privacy Policy",
         },
       };
 
-      const SHOTS = [
-        "./assets/screenshots/shot1-hero-complex.png",
-        "./assets/screenshots/shot2-annotations.png",
-        "./assets/screenshots/shot3-layout-export.png",
-        "./assets/screenshots/shot4-studio-cover.png",
+      // Three clean, iconic structures cycling seamlessly in the Hero showcase
+      const HERO_STRUCTS = [
+        {
+          id: "4hhb",
+          name: { zh: "血红蛋白四聚体", en: "Hemoglobin Tetramer" },
+          styles: [
+            "./assets/hero/4hhb_porcelain.webp",
+            "./assets/hero/4hhb_gypsum.webp",
+            "./assets/hero/4hhb_ink.webp",
+            "./assets/hero/4hhb_clay.webp",
+          ],
+          spin: "./assets/vid/hero_4hhb_360.mp4",
+          annos: [
+            { ax: 39.8, ay: 23.3, c: "#2e9d76", zh: "α₂ 亚基", en: "α₂ Subunit" },
+            { ax: 61.3, ay: 29.2, c: "#2f74b5", zh: "α₁ 亚基", en: "α₁ Subunit" },
+            { ax: 35.5, ay: 68.0, c: "#d99f2b", zh: "β₂ 亚基", en: "β₂ Subunit" },
+            { ax: 55.9, ay: 67.4, c: "#d95b38", zh: "血红素配体", en: "Heme Ligand" },
+          ],
+        },
+        {
+          id: "5uiw",
+          name: { zh: "膜受体与趋化因子", en: "GPCR–Chemokine Complex" },
+          styles: [
+            "./assets/hero/5uiw_porcelain.webp",
+            "./assets/hero/5uiw_gypsum.webp",
+            "./assets/hero/5uiw_ink.webp",
+            "./assets/hero/5uiw_clay.webp",
+          ],
+          spin: "./assets/vid/hero_5uiw_360.mp4",
+          annos: [
+            { ax: 46.8, ay: 18.2, c: "#d96b48", zh: "CCL5 配体", en: "CCL5 Ligand" },
+            { ax: 56.2, ay: 34.5, c: "#3b73a8", zh: "结合口袋", en: "Binding Pocket" },
+            { ax: 44.6, ay: 64.0, c: "#3b73a8", zh: "CCR5 膜受体", en: "CCR5 Receptor" },
+            { ax: 56.2, ay: 72.5, c: "#2f74b5", zh: "胞内信号区", en: "Cytoplasmic Domain" },
+          ],
+        },
+        {
+          id: "1ubq",
+          name: { zh: "人类泛素", en: "Human Ubiquitin" },
+          styles: [
+            "./assets/hero/1ubq_porcelain.webp",
+            "./assets/hero/1ubq_gypsum.webp",
+            "./assets/hero/1ubq_ink.webp",
+            "./assets/hero/1ubq_clay.webp",
+          ],
+          spin: "./assets/vid/hero_1ubq_360.mp4",
+          annos: [
+            { ax: 49.0, ay: 25.5, c: "#3b73a8", zh: "β-折叠核心", en: "β-Sheet Core" },
+            { ax: 58.8, ay: 52.0, c: "#2f74b5", zh: "α-螺旋域", en: "α-Helix" },
+            { ax: 39.5, ay: 55.0, c: "#4f8b75", zh: "结合环区", en: "Binding Loop" },
+            { ax: 50.2, ay: 74.5, c: "#d96b48", zh: "C-端位点", en: "C-Terminus" },
+          ],
+        },
       ];
 
-      let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
-      let activeShot = 0;
+      const POS_P2 = [
+        { lx: 20.0, ly: 22.0 },
+        { lx: 80.0, ly: 25.0 },
+        { lx: 20.0, ly: 72.0 },
+        { lx: 80.0, ly: 74.0 },
+      ];
+      const POS_P3 = [
+        { lx: 16.0, ly: 32.0 },
+        { lx: 84.0, ly: 32.0 },
+        { lx: 16.0, ly: 64.0 },
+        { lx: 84.0, ly: 64.0 },
+      ];
+
+      let lang =
+        new URLSearchParams(location.search).get("lang") ||
+        ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "zh");
+      let activeTab = 0;
+
+      const heroCinema = document.getElementById("heroCinema");
+      const styleImgs = [0, 1, 2, 3].map((i) => document.getElementById(`hcStyle${i}`));
+      const hcSpins = [0, 1, 2].map((i) => document.getElementById(`hcSpin${i}`));
+      const hcAnnoLayer = document.getElementById("hcAnnoLayer");
+      const hcCaption = document.getElementById("hcCaption");
+      const hcTags = [0, 1, 2, 3].map((i) => document.getElementById(`hcTag${i}`));
+      const hcSwatches = [0, 1, 2, 3].map((i) => document.getElementById(`hcSw${i}`));
+      const hcTexts = [0, 1, 2, 3].map((i) => document.getElementById(`hcTxt${i}`));
+      const hcLines = [0, 1, 2, 3].map((i) => document.getElementById(`hcLine${i}`));
+      const hcDots = [0, 1, 2, 3].map((i) => document.getElementById(`hcDot${i}`));
+
+      let structIdx = 0;
+      let captionKey = { kind: "style", idx: 0 };
+      let heroTimers = [];
+      let leaderRaf = null;
+      let heroInView = true;
+
+      function clearHeroTimers() {
+        heroTimers.forEach((t) => clearTimeout(t));
+        heroTimers = [];
+      }
+
+      function renderCaption(instant = false) {
+        const d = I18N[lang];
+        const st = HERO_STRUCTS[structIdx];
+        const stageTxt =
+          captionKey.kind === "style"
+            ? d.styles[captionKey.idx]
+            : captionKey.kind === "anno"
+              ? d.cap_anno
+              : captionKey.kind === "layout"
+                ? d.cap_layout
+                : d.cap_spin;
+        const html = `<strong>${stageTxt}</strong><span class="hc-caption-sep">·</span><span>${st.name[lang]}</span>`;
+        if (instant) {
+          hcCaption.innerHTML = html;
+          return;
+        }
+        hcCaption.classList.add("fade");
+        heroTimers.push(
+          setTimeout(() => {
+            hcCaption.innerHTML = html;
+            hcCaption.classList.remove("fade");
+          }, 180)
+        );
+      }
+
+      function setTagPositions(posList) {
+        const mob = window.innerWidth <= 820;
+        posList.forEach((p, i) => {
+          const lx = mob ? (p.lx < 50 ? 22 : 78) : p.lx;
+          const ly = mob ? (p.ly < 50 ? 11 : 89) : p.ly;
+          hcTags[i].style.left = `${lx}%`;
+          hcTags[i].style.top = `${ly}%`;
+        });
+      }
+
+      function syncLeaderLines() {
+        const cr = heroCinema.getBoundingClientRect();
+        const annos = HERO_STRUCTS[structIdx].annos;
+        if (cr.width > 0 && cr.height > 0) {
+          hcTags.forEach((tag, i) => {
+            const tr = tag.getBoundingClientRect();
+            const isLeft = tr.left + tr.width / 2 < cr.left + cr.width / 2;
+            const px = ((isLeft ? tr.right + 4 : tr.left - 4) - cr.left) / cr.width * 1280;
+            const py = (tr.top + tr.height / 2 - cr.top) / cr.height * 720;
+            const ax = annos[i].ax / 100 * 1280;
+            const ay = annos[i].ay / 100 * 720;
+            hcLines[i].setAttribute("x1", ax.toFixed(1));
+            hcLines[i].setAttribute("y1", ay.toFixed(1));
+            hcLines[i].setAttribute("x2", px.toFixed(1));
+            hcLines[i].setAttribute("y2", py.toFixed(1));
+            hcDots[i].setAttribute("cx", ax.toFixed(1));
+            hcDots[i].setAttribute("cy", ay.toFixed(1));
+          });
+        }
+        if (hcAnnoLayer.classList.contains("visible")) {
+          leaderRaf = requestAnimationFrame(syncLeaderLines);
+        } else {
+          leaderRaf = null;
+        }
+      }
+
+      function loadStructureAssets(idx) {
+        structIdx = idx % HERO_STRUCTS.length;
+        const st = HERO_STRUCTS[structIdx];
+        st.styles.forEach((src, i) => {
+          styleImgs[i].src = src;
+        });
+        st.annos.forEach((a, i) => {
+          hcSwatches[i].style.background = a.c;
+          hcDots[i].setAttribute("fill", a.c);
+          hcTexts[i].textContent = a[lang];
+        });
+        // Quietly preload next structure's stills
+        const nxt = HERO_STRUCTS[(structIdx + 1) % HERO_STRUCTS.length];
+        nxt.styles.forEach((u) => {
+          const im = new Image();
+          im.src = u;
+        });
+      }
+
+      function showStyle(idx) {
+        styleImgs.forEach((img, i) => img.classList.toggle("active", i === idx));
+        captionKey = { kind: "style", idx };
+        renderCaption(false);
+      }
+
+      function hideSpin() {
+        hcSpins.forEach((v) => {
+          v.classList.remove("active");
+          try {
+            v.pause();
+            v.currentTime = 0;
+          } catch {}
+        });
+      }
+
+      function hideAnnos() {
+        hcAnnoLayer.classList.remove("visible", "pill-mode");
+        hcTags.forEach((t) => t.classList.remove("shown"));
+      }
+
+      function runStructureCycle(idx, smoothFade = false) {
+        clearHeroTimers();
+        hideSpin();
+        hideAnnos();
+
+        const startSequence = () => {
+          loadStructureAssets(idx);
+          styleImgs.forEach((img, i) => img.classList.toggle("active", i === 0));
+          captionKey = { kind: "style", idx: 0 };
+          renderCaption(true);
+          heroCinema.classList.remove("switching");
+
+          // 1) Four bright pure-white finishes
+          heroTimers.push(setTimeout(() => showStyle(1), 1150));
+          heroTimers.push(setTimeout(() => showStyle(2), 2350));
+          heroTimers.push(setTimeout(() => showStyle(3), 3550));
+          heroTimers.push(setTimeout(() => showStyle(0), 4700));
+
+          // 2) Clean bare annotations appear
+          heroTimers.push(
+            setTimeout(() => {
+              captionKey = { kind: "anno" };
+              renderCaption(false);
+              hcAnnoLayer.classList.remove("pill-mode");
+              setTagPositions(POS_P2);
+              hcAnnoLayer.classList.add("visible");
+              if (!leaderRaf) leaderRaf = requestAnimationFrame(syncLeaderLines);
+              hcTags.forEach((t, i) => {
+                t.classList.remove("shown");
+                heroTimers.push(setTimeout(() => t.classList.add("shown"), 100 + i * 130));
+              });
+            }, 5650)
+          );
+
+          // 3) Format switches to white hairline pills & slides to clean side columns
+          heroTimers.push(
+            setTimeout(() => {
+              captionKey = { kind: "layout" };
+              renderCaption(false);
+              hcAnnoLayer.classList.add("pill-mode");
+              setTagPositions(POS_P3);
+            }, 7800)
+          );
+
+          // 4) Annotations dissolve out -> native 60fps 360-degree vertical turntable spin -> next structure!
+          heroTimers.push(
+            setTimeout(() => {
+              hideAnnos();
+              captionKey = { kind: "spin" };
+              renderCaption(false);
+              const spinVid = hcSpins[structIdx];
+              try {
+                spinVid.currentTime = 0;
+              } catch {}
+              heroTimers.push(
+                setTimeout(() => {
+                  spinVid.classList.add("active");
+                  const p = spinVid.play();
+                  if (p && typeof p.catch === "function") p.catch(() => {});
+                }, 160)
+              );
+            }, 10200)
+          );
+
+          // Transition cleanly to next structure after 4.00s native 60fps 360° spin completes
+          heroTimers.push(
+            setTimeout(() => {
+              if (heroInView) runStructureCycle((structIdx + 1) % HERO_STRUCTS.length, true);
+            }, 14650)
+          );
+        };
+
+        if (smoothFade) {
+          heroCinema.classList.add("switching");
+          heroTimers.push(setTimeout(startSequence, 420));
+        } else {
+          startSequence();
+        }
+      }
+
+      // Pause Hero cycle cleanly when user scrolls past Hero; resume when returning
+      const heroVisObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const wasIn = heroInView;
+            heroInView = entry.isIntersecting;
+            if (!heroInView) {
+              clearHeroTimers();
+              hcSpins.forEach((v) => {
+                try {
+                  v.pause();
+                } catch {}
+              });
+            } else if (!wasIn) {
+              runStructureCycle(structIdx, false);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      heroVisObs.observe(document.getElementById("top"));
+
+      window.addEventListener("resize", () => {
+        if (hcAnnoLayer.classList.contains("visible")) {
+          setTagPositions(hcAnnoLayer.classList.contains("pill-mode") ? POS_P3 : POS_P2);
+          syncLeaderLines();
+        }
+      });
 
       function applyLang() {
-        const dict = I18N[lang];
+        const d = I18N[lang];
         document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-        document.getElementById("langToggle").textContent = dict.toggle;
+        document.getElementById("langToggle").textContent = d.toggle;
         document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
+          const k = el.getAttribute("data-i18n");
+          if (d[k]) el.textContent = d[k];
         });
-        document.getElementById("galleryCaption").textContent = dict.captions[activeShot];
+        HERO_STRUCTS[structIdx].annos.forEach((a, i) => {
+          hcTexts[i].textContent = a[lang];
+        });
+        renderCaption(true);
       }
 
       document.getElementById("langToggle").addEventListener("click", () => {
@@ -973,32 +1729,113 @@
         applyLang();
       });
 
-      document.querySelectorAll("#galleryTabs .tab-btn").forEach((btn) => {
+      document.querySelectorAll("#uiTabs .tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeShot = Number(btn.dataset.index);
-          document.querySelectorAll("#galleryTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          activeTab = Number(btn.dataset.index);
+          document.querySelectorAll("#uiTabs .tab-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          document.querySelectorAll("#galleryFrame img").forEach((img) => {
-            img.classList.toggle("active", Number(img.dataset.shot) === activeShot);
+          document.querySelectorAll("#uiStage img").forEach((img) => {
+            img.classList.toggle("active", Number(img.dataset.shot) === activeTab);
           });
-          document.getElementById("galleryCaption").textContent = I18N[lang].captions[activeShot];
         });
       });
 
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      document.querySelectorAll("[data-zoom]").forEach((img) => {
-        img.addEventListener("click", () => {
-          lightboxImg.src = img.src;
-          lightbox.classList.add("open");
+      // ─── Pure Auto-Looping Theater Videos (Auto-Play in View, Auto-Pause Offscreen!) ───
+      function bindLoopTheater(cardId, vidId) {
+        const card = document.getElementById(cardId);
+        const vid = document.getElementById(vidId);
+
+        if (card.getBoundingClientRect().top > window.innerHeight * 0.92) {
+          card.classList.add("armed-card");
+        } else {
+          card.classList.add("entered-card");
+        }
+
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                card.classList.remove("armed-card");
+                card.classList.add("entered-card");
+                const p = vid.play();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+              } else {
+                try {
+                  vid.pause();
+                } catch {}
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        obs.observe(card);
+      }
+
+      bindLoopTheater("thCard1", "thVid1");
+      bindLoopTheater("thCard2", "thVid2");
+
+      const bands = Array.from(document.querySelectorAll("section.band"));
+      bands.forEach((b) => {
+        if (b.getBoundingClientRect().top > window.innerHeight * 0.92) {
+          b.classList.add("armed");
+        } else {
+          b.classList.add("entered");
+        }
+      });
+
+      const bandObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.classList.remove("armed");
+              el.classList.add("entered");
+              bandObs.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      bands.forEach((b) => bandObs.observe(b));
+
+      const stageSecs = Array.from(document.querySelectorAll(".stage-sec"));
+      const stageDots = Array.from(document.querySelectorAll(".stage-dot"));
+      const navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+      const activeObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.stage);
+              stageDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+              navLinks.forEach((a) => a.classList.toggle("active", Number(a.dataset.stage) === idx));
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      stageSecs.forEach((s) => activeObs.observe(s));
+
+      stageDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          document.getElementById(dot.dataset.go)?.scrollIntoView({ behavior: "smooth" });
         });
       });
-      lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("[data-zoom]").forEach((img) => {
+        img.addEventListener("click", () => {
+          lbImg.src = img.src;
+          lb.classList.add("open");
+        });
+      });
+      lb.addEventListener("click", () => lb.classList.remove("open"));
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") lightbox.classList.remove("open");
+        if (e.key === "Escape") lb.classList.remove("open");
       });
 
       applyLang();
+      runStructureCycle(0, false);
     </script>
   </body>
 </html>
