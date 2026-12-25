@@ -19,7 +19,7 @@
   <p>
     <a href="#中文简介">中文简介</a> ·
     <a href="https://yuannchan.github.io/Molis/">Official Website</a> ·
-    <a href="https://github.com/yuannchan/Molis/releases/latest">Downloads (Win / macOS / Android)</a> ·
+    <a href="https://github.com/yuannchan/Molis/releases/latest">Downloads (Windows)</a> ·
     <a href="https://apps.microsoft.com/detail/9PG4MVLN9B89">Microsoft Store</a> ·
     <a href="https://m.tb.cn/h.jCHcMHJ?tk=kYVS6J44MFT">闲鱼正版授权</a> ·
     <a href="https://yuannchan.github.io/Molis/privacy-policy.html">Privacy Policy</a>
@@ -39,9 +39,6 @@ Visit the **[Official Website](https://yuannchan.github.io/Molis/)** or grab ins
 | Platform | Package | Highlights |
 | :--- | :--- | :--- |
 | **Windows (x64)** | `Molis-Setup-0.3.0-x64.exe` / `Molis-0.3.0-win-x64.zip` / [Microsoft Store](https://apps.microsoft.com/detail/9PG4MVLN9B89) | Custom 3D engine & real-time molecular ray tracing, lightweight & instant launch |
-| **macOS (Apple Silicon)** | `Molis-0.3.0-mac-arm64.dmg` | Universal desktop studio for M-series Macs |
-| **macOS (Intel)** | `Molis-0.3.0-mac-x64.dmg` | Desktop studio for Intel Macs |
-| **Android** | `Molis-v0.3.0-android.apk` | Signed mobile release package |
 
 ---
 
@@ -109,10 +106,10 @@ Have a feature request, journal template idea, or bug report? Please open an [Is
 **Molis Molecular** 是一款面向生命科学学者与研究生的现代分子结构可视化与论文制图工作室——将摄影级光影质感与自由标注引入三维分子结构展示，**无需编写脚本命令**，三步直出出版级蛋白结构插图。
 
 - **官方主页**：https://yuannchan.github.io/Molis/
-- **全平台最新安装包下载（Windows / macOS / Android）**：https://github.com/yuannchan/Molis/releases/latest
+- **Windows 最新安装包下载**：https://github.com/yuannchan/Molis/releases/latest
 - **Windows 微软商店正版下载**：https://apps.microsoft.com/detail/9PG4MVLN9B89
-- **闲鱼官方链接（Pro 永久授权码购买，macOS / Android / 通用）**：https://m.tb.cn/h.jCHcMHJ?tk=kYVS6J44MFT
-- **v0.3.0 核心升级**：Windows 端全面启用自研三维内核与创新分子级实时光追渲染，轻量化极速响应；支持白瓷、暖陶、翠玉、手绘等科研材质与「分子剧场」受体对接与信号动画；同步提供 macOS（Apple Silicon + Intel）与 Android 正式签名版。
+- **闲鱼官方链接（Pro 永久授权码购买，免商店 / 通用）**：https://m.tb.cn/h.jCHcMHJ?tk=kYVS6J44MFT
+- **v0.3.0 核心升级**：Windows 端全面启用自研三维内核与创新分子级实时光追渲染，轻量化极速响应；支持白瓷、暖陶、翠玉、手绘等科研材质与「分子剧场」受体对接与信号动画。
 - **定价**：免费版功能完整；**Molis Pro 一次性买断仅 ¥12（$1.99 USD）**，永久去水印并解锁 600 DPI 无损 TIFF、Illustrator 可编辑矢量 SVG、4K 透明底、完整剧场导演台与全部科研渲染风格及色板。
 - **隐私安全**：100% 本地处理，未发表的结构文件绝不上传任何服务器。详见 [隐私政策](https://yuannchan.github.io/Molis/privacy-policy.html)。
 
