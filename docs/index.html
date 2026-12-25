@@ -277,15 +277,15 @@
       }
 
       .hero-pro-link {
-        color: var(--ink-2);
-        font-weight: 400;
-        border-bottom: 1px solid rgba(29, 29, 31, 0.22);
+        color: var(--ink);
+        font-weight: 700;
+        border-bottom: 1.5px solid rgba(29, 29, 31, 0.35);
         padding-bottom: 1px;
-        transition: color 0.16s ease, border-color 0.16s ease;
+        transition: opacity 0.16s ease, border-color 0.16s ease;
       }
 
       .hero-pro-link:hover {
-        color: var(--ink);
+        opacity: 0.72;
         border-bottom-color: var(--ink);
       }
 
@@ -1010,14 +1010,8 @@
         <div class="hero-note h-fx h-d3">
           <span data-i18n="hero_note">轻量安装 · 免费版开箱即用 · 纯本地运行</span>
           <span aria-hidden="true">·</span>
-          <a
-            class="hero-pro-link"
-            href="https://m.tb.cn/h.jCHcMHJ?tk=kYVS6J44MFT"
-            target="_blank"
-            rel="noopener"
-            data-i18n="hero_pro"
-          >
-            ¥12 买断解锁 Pro 完整版（闲鱼）›
+          <a class="hero-pro-link" href="#pricing" data-i18n="hero_pro">
+            获取 Pro ›
           </a>
         </div>
       </div>
@@ -1354,7 +1348,7 @@
           cta_store: "微软商店下载 (Windows)",
           cta_rel: "下载全平台版 (Win / macOS / Android)",
           hero_note: "轻量安装 · 免费版开箱即用 · 纯本地运行",
-          hero_pro: "¥12 买断解锁 Pro 完整版（闲鱼）›",
+          hero_pro: "获取 Pro ›",
           styles: ["白瓷柔光", "素雅石膏", "博物手绘", "暖陶哑光"],
           cap_anno: "自由标注",
           cap_layout: "版式重排",
@@ -1414,7 +1408,7 @@
           cta_store: "Get on Microsoft Store (Windows)",
           cta_rel: "Download (Win / macOS / Android)",
           hero_note: "Lightweight install · Free Edition included · Local-first",
-          hero_pro: "Unlock Pro ($1.99 one-time) ›",
+          hero_pro: "Get Pro ›",
           styles: ["Porcelain Soft", "White Gypsum", "Editorial Ink", "Warm Clay"],
           cap_anno: "Smart Annotations",
           cap_layout: "Layout & Restyle",
