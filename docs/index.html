@@ -318,14 +318,17 @@
 
       .hc-spin {
         opacity: 0;
+        visibility: hidden;
         z-index: 3;
         will-change: opacity;
         transform: translateZ(0);
-        transition: opacity 0.24s ease;
+        transition: opacity 0.24s ease, visibility 0s linear 0.24s;
       }
 
       .hc-spin.active {
         opacity: 1;
+        visibility: visible;
+        transition: opacity 0.24s ease, visibility 0s linear 0s;
       }
 
       /* Clean Pure-White Callouts (Plain Halo -> Crisp White Pill) */
@@ -1041,7 +1044,12 @@
             preload="none"
             disablepictureinpicture
           ></video>
-          <img class="hc-layer hc-spin" id="hcSpinWx" alt="" />
+          <img
+            class="hc-layer hc-spin"
+            id="hcSpinWx"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+          />
 
           <!-- Live Dynamic Annotations per Structure -->
           <div class="hc-anno-layer" id="hcAnnoLayer">
@@ -1589,8 +1597,26 @@
       const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
       const isMobileDevice =
         window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|MicroMessenger/i.test(navigator.userAgent);
+      const BLANK_PX = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+      const wxBlobCache = {};
+      const wxBlobPromises = {};
       let activeSpinVid = null;
+      let activeWxObjUrl = null;
       let wxFallbackActive = false;
+
+      function preloadWxSpin(st) {
+        if (!st || !st.wxSpin) return Promise.resolve(null);
+        if (wxBlobCache[st.id]) return Promise.resolve(wxBlobCache[st.id]);
+        if (wxBlobPromises[st.id]) return wxBlobPromises[st.id];
+        wxBlobPromises[st.id] = fetch(st.wxSpin)
+          .then((r) => (r.ok ? r.blob() : null))
+          .then((blob) => {
+            if (blob) wxBlobCache[st.id] = blob;
+            return blob;
+          })
+          .catch(() => null);
+        return wxBlobPromises[st.id];
+      }
 
       function ensureVideoLoaded(v) {
         if (!v || v.dataset.loaded === "1") return;
@@ -1643,14 +1669,19 @@
           hcDots[i].setAttribute("fill", a.c);
           hcTexts[i].textContent = a[lang];
         });
-        // Load ONLY this structure's 360° spin video AFTER first hero image is visible (never choke initial paint!)
-        const curSpin = hcSpins[structIdx];
-        const kickSpinPreload = () => ensureVideoLoaded(curSpin);
+        // Preload ONLY this structure's 360° asset AFTER first hero image is visible (never choke initial paint!)
+        const kickSpinPreload = () => {
+          if (isWeChat) {
+            preloadWxSpin(st);
+          } else {
+            ensureVideoLoaded(hcSpins[structIdx]);
+          }
+        };
         if (styleImgs[0].complete && styleImgs[0].naturalWidth > 0) {
-          heroTimers.push(setTimeout(kickSpinPreload, 350));
+          heroTimers.push(setTimeout(kickSpinPreload, 300));
         } else {
           styleImgs[0].addEventListener("load", kickSpinPreload, { once: true });
-          heroTimers.push(setTimeout(kickSpinPreload, 1400));
+          heroTimers.push(setTimeout(kickSpinPreload, 1200));
         }
         // Quietly preload next structure's stills after current stills have settled
         heroTimers.push(
@@ -1673,8 +1704,19 @@
       function hideSpin() {
         activeSpinVid = null;
         wxFallbackActive = false;
+        hcSpinWx.onload = null;
         hcSpinWx.classList.remove("active");
-        hcSpinWx.removeAttribute("src");
+        const oldUrl = activeWxObjUrl;
+        activeWxObjUrl = null;
+        if (oldUrl) {
+          // Wait until opacity fade finishes before swapping to blank pixel & revoking blob (zero broken-image flash!)
+          setTimeout(() => {
+            if (!hcSpinWx.classList.contains("active")) {
+              hcSpinWx.src = BLANK_PX;
+            }
+            try { URL.revokeObjectURL(oldUrl); } catch {}
+          }, 300);
+        }
         hcSpins.forEach((v) => {
           v.onended = null;
           v.classList.remove("active");
@@ -1734,45 +1776,61 @@
             }, 7800)
           );
 
-          // 4) Annotations dissolve out -> 360-degree vertical turntable spin -> next structure on ended!
+          // 4) Annotations dissolve out -> 360-degree vertical turntable spin -> next structure!
           heroTimers.push(
             setTimeout(() => {
               hideAnnos();
               captionKey = { kind: "spin" };
               renderCaption(false);
               const st = HERO_STRUCTS[structIdx];
-              const spinVid = hcSpins[structIdx];
-              activeSpinVid = spinVid;
-              ensureVideoLoaded(spinVid);
 
               let advanced = false;
               const advanceNext = () => {
                 if (advanced) return;
                 advanced = true;
-                spinVid.onended = null;
+                if (activeSpinVid) activeSpinVid.onended = null;
                 if (heroInView) {
                   heroTimers.push(
                     setTimeout(() => {
                       if (heroInView) runStructureCycle((structIdx + 1) % HERO_STRUCTS.length, true);
-                    }, 320)
+                    }, 260)
                   );
                 }
               };
 
-              const startWxWebpFallback = () => {
-                if (advanced || wxFallbackActive || !st.wxSpin) return;
+              // WeChat dedicated fast path: play pre-fetched in-memory Blob Animated WebP (0ms start, full 4.05s 360° spin, zero broken-img flash!)
+              if (isWeChat) {
                 wxFallbackActive = true;
-                spinVid.onended = null;
-                spinVid.classList.remove("active");
-                try { spinVid.pause(); } catch {}
-                // Fresh cache-busted Animated WebP starts cleanly at frame 0 (never blocked by WeChat!)
-                hcSpinWx.onload = () => {
-                  hcSpinWx.classList.add("active");
-                  heroTimers.push(setTimeout(advanceNext, 4150));
-                };
-                hcSpinWx.src = `${st.wxSpin}?t=${Date.now()}`;
-              };
+                preloadWxSpin(st).then((blob) => {
+                  if (advanced || !heroInView) return;
+                  if (blob) {
+                    const objUrl = URL.createObjectURL(blob);
+                    activeWxObjUrl = objUrl;
+                    hcSpinWx.onload = () => {
+                      hcSpinWx.onload = null;
+                      if (advanced || !heroInView) return;
+                      hcSpinWx.classList.add("active");
+                      heroTimers.push(setTimeout(advanceNext, 4150));
+                    };
+                    hcSpinWx.src = objUrl;
+                  } else {
+                    hcSpinWx.onload = () => {
+                      hcSpinWx.onload = null;
+                      if (advanced || !heroInView) return;
+                      hcSpinWx.classList.add("active");
+                      heroTimers.push(setTimeout(advanceNext, 4150));
+                    };
+                    hcSpinWx.src = `${st.wxSpin}?t=${Date.now()}`;
+                  }
+                });
+                heroTimers.push(setTimeout(advanceNext, 9500));
+                return;
+              }
 
+              // Standard desktop & mobile browsers: play crisp 60fps MP4 directly
+              const spinVid = hcSpins[structIdx];
+              activeSpinVid = spinVid;
+              ensureVideoLoaded(spinVid);
               spinVid.onended = advanceNext;
               try {
                 if (spinVid.readyState >= 1) spinVid.currentTime = 0;
@@ -1781,22 +1839,7 @@
               heroTimers.push(
                 setTimeout(() => {
                   spinVid.classList.add("active");
-                  const p = spinVid.play();
-                  if (p && typeof p.catch === "function") {
-                    p.catch(() => {
-                      if (isWeChat) startWxWebpFallback();
-                    });
-                  }
-                  // In WeChat, if video is still paused / stuck at frame 0 after 650ms, seamlessly switch to Animated WebP!
-                  if (isWeChat) {
-                    heroTimers.push(
-                      setTimeout(() => {
-                        if (!advanced && (spinVid.paused || spinVid.currentTime < 0.04)) {
-                          startWxWebpFallback();
-                        }
-                      }, 650)
-                    );
-                  }
+                  safePlayVideo(spinVid);
                 }, 140)
               );
 
