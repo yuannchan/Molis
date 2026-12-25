@@ -9,6 +9,7 @@
       content="Molis Molecular v0.3.0 — 现代三维分子结构可视化与论文制图工作室，无需脚本，三步直出出版级蛋白插图与分子短片。"
     />
     <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="preload" as="image" href="./assets/hero/4hhb_porcelain.webp" fetchpriority="high" />
     <style>
       :root {
         --bg: #ffffff;
@@ -993,42 +994,51 @@
       <!-- Bright 1080p Pure-White Multi-Structure Auto-Cycle Stage -->
       <div class="hero-stage-wrap">
         <div class="hero-cinema" id="heroCinema">
-          <img class="hc-layer hc-style active" id="hcStyle0" src="./assets/hero/4hhb_porcelain.webp" alt="Porcelain" />
-          <img class="hc-layer hc-style" id="hcStyle1" src="./assets/hero/4hhb_gypsum.webp" alt="White Gypsum" />
-          <img class="hc-layer hc-style" id="hcStyle2" src="./assets/hero/4hhb_ink.webp" alt="Editorial Ink" />
-          <img class="hc-layer hc-style" id="hcStyle3" src="./assets/hero/4hhb_clay.webp" alt="Warm Clay" />
+          <img class="hc-layer hc-style active" id="hcStyle0" src="./assets/hero/4hhb_porcelain.webp" alt="Porcelain" fetchpriority="high" decoding="async" />
+          <img class="hc-layer hc-style" id="hcStyle1" src="./assets/hero/4hhb_gypsum.webp" alt="White Gypsum" decoding="async" />
+          <img class="hc-layer hc-style" id="hcStyle2" src="./assets/hero/4hhb_ink.webp" alt="Editorial Ink" decoding="async" />
+          <img class="hc-layer hc-style" id="hcStyle3" src="./assets/hero/4hhb_clay.webp" alt="Warm Clay" decoding="async" />
 
           <video
             class="hc-layer hc-spin"
             id="hcSpin0"
-            src="./assets/vid/hero_4hhb_360.mp4?v=60"
+            data-src="./assets/vid/hero_4hhb_360.mp4?v=60"
+            data-src-mob="./assets/vid/hero_4hhb_360_m.mp4?v=30"
             poster="./assets/hero/4hhb_porcelain.webp"
             muted
             playsinline
             webkit-playsinline
-            preload="auto"
+            x5-playsinline
+            x5-video-player-type="h5"
+            preload="none"
             disablepictureinpicture
           ></video>
           <video
             class="hc-layer hc-spin"
             id="hcSpin1"
-            src="./assets/vid/hero_5uiw_360.mp4?v=60"
+            data-src="./assets/vid/hero_5uiw_360.mp4?v=60"
+            data-src-mob="./assets/vid/hero_5uiw_360_m.mp4?v=30"
             poster="./assets/hero/5uiw_porcelain.webp"
             muted
             playsinline
             webkit-playsinline
-            preload="auto"
+            x5-playsinline
+            x5-video-player-type="h5"
+            preload="none"
             disablepictureinpicture
           ></video>
           <video
             class="hc-layer hc-spin"
             id="hcSpin2"
-            src="./assets/vid/hero_1ubq_360.mp4?v=60"
+            data-src="./assets/vid/hero_1ubq_360.mp4?v=60"
+            data-src-mob="./assets/vid/hero_1ubq_360_m.mp4?v=30"
             poster="./assets/hero/1ubq_porcelain.webp"
             muted
             playsinline
             webkit-playsinline
-            preload="auto"
+            x5-playsinline
+            x5-video-player-type="h5"
+            preload="none"
             disablepictureinpicture
           ></video>
 
@@ -1127,14 +1137,18 @@
           <img
             class="active"
             data-shot="0"
-            src="./assets/screenshots/shot2-annotations.png"
+            src="./assets/screenshots/shot2-annotations.webp"
             alt="Molis Annotation Layers"
+            loading="lazy"
+            decoding="async"
             data-zoom
           />
           <img
             data-shot="1"
-            src="./assets/screenshots/shot1-hero-complex.png"
+            src="./assets/screenshots/shot1-hero-complex.webp"
             alt="Molis Pure-White Workspace"
+            loading="lazy"
+            decoding="async"
             data-zoom
           />
         </div>
@@ -1155,13 +1169,16 @@
             <div class="theater-screen">
               <video
                 id="thVid1"
-                src="./assets/vid/theater_signal.mp4"
+                data-src="./assets/vid/theater_signal.mp4"
+                data-src-mob="./assets/vid/theater_signal_m.mp4"
                 poster="./assets/vid/theater_signal_poster.webp"
                 muted
                 loop
                 playsinline
                 webkit-playsinline
-                preload="auto"
+                x5-playsinline
+                x5-video-player-type="h5"
+                preload="none"
                 disablepictureinpicture
               ></video>
             </div>
@@ -1172,13 +1189,16 @@
             <div class="theater-screen crimson">
               <video
                 id="thVid2"
-                src="./assets/vid/theater_blood.mp4"
+                data-src="./assets/vid/theater_blood.mp4"
+                data-src-mob="./assets/vid/theater_blood_m.mp4"
                 poster="./assets/vid/theater_blood_poster.webp"
                 muted
                 loop
                 playsinline
                 webkit-playsinline
-                preload="auto"
+                x5-playsinline
+                x5-video-player-type="h5"
+                preload="none"
                 disablepictureinpicture
               ></video>
             </div>
@@ -1561,23 +1581,80 @@
         }
       }
 
+      const isMobileDevice =
+        window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|MicroMessenger/i.test(navigator.userAgent);
+      let activeSpinVid = null;
+
+      function ensureVideoLoaded(v) {
+        if (!v || v.dataset.loaded === "1") return;
+        const url = (isMobileDevice && v.dataset.srcMob) ? v.dataset.srcMob : v.dataset.src;
+        if (!url) return;
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.setAttribute("x5-playsinline", "");
+        v.setAttribute("x5-video-player-type", "h5");
+        v.preload = "auto";
+        v.src = url;
+        v.dataset.loaded = "1";
+        try {
+          v.load();
+        } catch {}
+      }
+
+      function safePlayVideo(v) {
+        if (!v) return;
+        ensureVideoLoaded(v);
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        const doPlay = () => {
+          const p = v.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        };
+        if (v.readyState >= 2) {
+          doPlay();
+        } else {
+          v.addEventListener("canplay", doPlay, { once: true });
+          doPlay();
+        }
+      }
+
       function loadStructureAssets(idx) {
         structIdx = idx % HERO_STRUCTS.length;
         const st = HERO_STRUCTS[structIdx];
         st.styles.forEach((src, i) => {
-          styleImgs[i].src = src;
+          if (!styleImgs[i].src.endsWith(src.replace("./", ""))) {
+            styleImgs[i].src = src;
+          }
         });
         st.annos.forEach((a, i) => {
           hcSwatches[i].style.background = a.c;
           hcDots[i].setAttribute("fill", a.c);
           hcTexts[i].textContent = a[lang];
         });
-        // Quietly preload next structure's stills
-        const nxt = HERO_STRUCTS[(structIdx + 1) % HERO_STRUCTS.length];
-        nxt.styles.forEach((u) => {
-          const im = new Image();
-          im.src = u;
-        });
+        // Load ONLY this structure's 360° spin video AFTER first hero image is visible (never choke initial paint!)
+        const curSpin = hcSpins[structIdx];
+        const kickSpinPreload = () => ensureVideoLoaded(curSpin);
+        if (styleImgs[0].complete && styleImgs[0].naturalWidth > 0) {
+          heroTimers.push(setTimeout(kickSpinPreload, 350));
+        } else {
+          styleImgs[0].addEventListener("load", kickSpinPreload, { once: true });
+          heroTimers.push(setTimeout(kickSpinPreload, 1400));
+        }
+        // Quietly preload next structure's stills after current stills have settled
+        heroTimers.push(
+          setTimeout(() => {
+            const nxt = HERO_STRUCTS[(structIdx + 1) % HERO_STRUCTS.length];
+            nxt.styles.forEach((u) => {
+              const im = new Image();
+              im.src = u;
+            });
+          }, 2600)
+        );
       }
 
       function showStyle(idx) {
@@ -1587,11 +1664,13 @@
       }
 
       function hideSpin() {
+        activeSpinVid = null;
         hcSpins.forEach((v) => {
+          v.onended = null;
           v.classList.remove("active");
           try {
             v.pause();
-            v.currentTime = 0;
+            if (v.readyState >= 1) v.currentTime = 0;
           } catch {}
         });
       }
@@ -1645,31 +1724,45 @@
             }, 7800)
           );
 
-          // 4) Annotations dissolve out -> native 60fps 360-degree vertical turntable spin -> next structure!
+          // 4) Annotations dissolve out -> 360-degree vertical turntable spin -> next structure on ended!
           heroTimers.push(
             setTimeout(() => {
               hideAnnos();
               captionKey = { kind: "spin" };
               renderCaption(false);
               const spinVid = hcSpins[structIdx];
+              activeSpinVid = spinVid;
+              ensureVideoLoaded(spinVid);
+
+              let advanced = false;
+              const advanceNext = () => {
+                if (advanced) return;
+                advanced = true;
+                spinVid.onended = null;
+                if (heroInView) {
+                  heroTimers.push(
+                    setTimeout(() => {
+                      if (heroInView) runStructureCycle((structIdx + 1) % HERO_STRUCTS.length, true);
+                    }, 320)
+                  );
+                }
+              };
+
+              spinVid.onended = advanceNext;
               try {
-                spinVid.currentTime = 0;
+                if (spinVid.readyState >= 1) spinVid.currentTime = 0;
               } catch {}
+
               heroTimers.push(
                 setTimeout(() => {
                   spinVid.classList.add("active");
-                  const p = spinVid.play();
-                  if (p && typeof p.catch === "function") p.catch(() => {});
-                }, 160)
+                  safePlayVideo(spinVid);
+                }, 140)
               );
-            }, 10200)
-          );
 
-          // Transition cleanly to next structure after 4.00s native 60fps 360° spin completes
-          heroTimers.push(
-            setTimeout(() => {
-              if (heroInView) runStructureCycle((structIdx + 1) % HERO_STRUCTS.length, true);
-            }, 14650)
+              // Fallback timer in case slow network or strict power-saver blocks ended
+              heroTimers.push(setTimeout(advanceNext, 7800));
+            }, 10200)
           );
         };
 
@@ -1680,6 +1773,17 @@
           startSequence();
         }
       }
+
+      // WeChat & iOS/Android first-gesture autoplay recovery for active Hero spin
+      function resumeActiveSpin() {
+        if (heroInView && activeSpinVid && activeSpinVid.paused && !activeSpinVid.ended) {
+          safePlayVideo(activeSpinVid);
+        }
+      }
+      document.addEventListener("WeixinJSBridgeReady", resumeActiveSpin, false);
+      ["touchstart", "pointerdown"].forEach((ev) => {
+        window.addEventListener(ev, resumeActiveSpin, { passive: true });
+      });
 
       // Pause Hero cycle cleanly when user scrolls past Hero; resume when returning
       const heroVisObs = new IntersectionObserver(
@@ -1740,7 +1844,7 @@
         });
       });
 
-      // ─── Pure Auto-Looping Theater Videos (Auto-Play in View, Auto-Pause Offscreen!) ───
+      // ─── Pure Auto-Looping Theater Videos (Lazy-Loaded Near Viewport, Auto-Pause Offscreen!) ───
       function bindLoopTheater(cardId, vidId) {
         const card = document.getElementById(cardId);
         const vid = document.getElementById(vidId);
@@ -1751,14 +1855,27 @@
           card.classList.add("entered-card");
         }
 
+        // Only start downloading Theater video when user scrolls near it (never competes with Hero!)
+        const preloadObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                ensureVideoLoaded(vid);
+                preloadObs.unobserve(card);
+              }
+            });
+          },
+          { rootMargin: "360px 0px" }
+        );
+        preloadObs.observe(card);
+
         const obs = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 card.classList.remove("armed-card");
                 card.classList.add("entered-card");
-                const p = vid.play();
-                if (p && typeof p.catch === "function") p.catch(() => {});
+                safePlayVideo(vid);
               } else {
                 try {
                   vid.pause();
