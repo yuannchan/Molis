@@ -1003,7 +1003,7 @@
             class="hc-layer hc-spin"
             id="hcSpin0"
             data-src="./assets/vid/hero_4hhb_360.mp4?v=60"
-            data-src-mob="./assets/vid/hero_4hhb_360_m.mp4?v=30"
+            data-src-mob="./assets/vid/hero_4hhb_360_m.mp4?v=720"
             poster="./assets/hero/4hhb_porcelain.webp"
             muted
             playsinline
@@ -1017,7 +1017,7 @@
             class="hc-layer hc-spin"
             id="hcSpin1"
             data-src="./assets/vid/hero_5uiw_360.mp4?v=60"
-            data-src-mob="./assets/vid/hero_5uiw_360_m.mp4?v=30"
+            data-src-mob="./assets/vid/hero_5uiw_360_m.mp4?v=720"
             poster="./assets/hero/5uiw_porcelain.webp"
             muted
             playsinline
@@ -1031,7 +1031,7 @@
             class="hc-layer hc-spin"
             id="hcSpin2"
             data-src="./assets/vid/hero_1ubq_360.mp4?v=60"
-            data-src-mob="./assets/vid/hero_1ubq_360_m.mp4?v=30"
+            data-src-mob="./assets/vid/hero_1ubq_360_m.mp4?v=720"
             poster="./assets/hero/1ubq_porcelain.webp"
             muted
             playsinline
@@ -1041,6 +1041,7 @@
             preload="none"
             disablepictureinpicture
           ></video>
+          <img class="hc-layer hc-spin" id="hcSpinWx" alt="" />
 
           <!-- Live Dynamic Annotations per Structure -->
           <div class="hc-anno-layer" id="hcAnnoLayer">
@@ -1437,6 +1438,7 @@
             "./assets/hero/4hhb_clay.webp",
           ],
           spin: "./assets/vid/hero_4hhb_360.mp4",
+          wxSpin: "./assets/vid/hero_4hhb_360_wx.webp",
           annos: [
             { ax: 39.8, ay: 23.3, c: "#2e9d76", zh: "α₂ 亚基", en: "α₂ Subunit" },
             { ax: 61.3, ay: 29.2, c: "#2f74b5", zh: "α₁ 亚基", en: "α₁ Subunit" },
@@ -1454,6 +1456,7 @@
             "./assets/hero/5uiw_clay.webp",
           ],
           spin: "./assets/vid/hero_5uiw_360.mp4",
+          wxSpin: "./assets/vid/hero_5uiw_360_wx.webp",
           annos: [
             { ax: 46.8, ay: 18.2, c: "#d96b48", zh: "CCL5 配体", en: "CCL5 Ligand" },
             { ax: 56.2, ay: 34.5, c: "#3b73a8", zh: "结合口袋", en: "Binding Pocket" },
@@ -1471,6 +1474,7 @@
             "./assets/hero/1ubq_clay.webp",
           ],
           spin: "./assets/vid/hero_1ubq_360.mp4",
+          wxSpin: "./assets/vid/hero_1ubq_360_wx.webp",
           annos: [
             { ax: 49.0, ay: 25.5, c: "#3b73a8", zh: "β-折叠核心", en: "β-Sheet Core" },
             { ax: 58.8, ay: 52.0, c: "#2f74b5", zh: "α-螺旋域", en: "α-Helix" },
@@ -1501,6 +1505,7 @@
       const heroCinema = document.getElementById("heroCinema");
       const styleImgs = [0, 1, 2, 3].map((i) => document.getElementById(`hcStyle${i}`));
       const hcSpins = [0, 1, 2].map((i) => document.getElementById(`hcSpin${i}`));
+      const hcSpinWx = document.getElementById("hcSpinWx");
       const hcAnnoLayer = document.getElementById("hcAnnoLayer");
       const hcCaption = document.getElementById("hcCaption");
       const hcTags = [0, 1, 2, 3].map((i) => document.getElementById(`hcTag${i}`));
@@ -1581,9 +1586,11 @@
         }
       }
 
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
       const isMobileDevice =
         window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|MicroMessenger/i.test(navigator.userAgent);
       let activeSpinVid = null;
+      let wxFallbackActive = false;
 
       function ensureVideoLoaded(v) {
         if (!v || v.dataset.loaded === "1") return;
@@ -1665,6 +1672,9 @@
 
       function hideSpin() {
         activeSpinVid = null;
+        wxFallbackActive = false;
+        hcSpinWx.classList.remove("active");
+        hcSpinWx.removeAttribute("src");
         hcSpins.forEach((v) => {
           v.onended = null;
           v.classList.remove("active");
@@ -1730,6 +1740,7 @@
               hideAnnos();
               captionKey = { kind: "spin" };
               renderCaption(false);
+              const st = HERO_STRUCTS[structIdx];
               const spinVid = hcSpins[structIdx];
               activeSpinVid = spinVid;
               ensureVideoLoaded(spinVid);
@@ -1748,6 +1759,20 @@
                 }
               };
 
+              const startWxWebpFallback = () => {
+                if (advanced || wxFallbackActive || !st.wxSpin) return;
+                wxFallbackActive = true;
+                spinVid.onended = null;
+                spinVid.classList.remove("active");
+                try { spinVid.pause(); } catch {}
+                // Fresh cache-busted Animated WebP starts cleanly at frame 0 (never blocked by WeChat!)
+                hcSpinWx.onload = () => {
+                  hcSpinWx.classList.add("active");
+                  heroTimers.push(setTimeout(advanceNext, 4150));
+                };
+                hcSpinWx.src = `${st.wxSpin}?t=${Date.now()}`;
+              };
+
               spinVid.onended = advanceNext;
               try {
                 if (spinVid.readyState >= 1) spinVid.currentTime = 0;
@@ -1756,12 +1781,27 @@
               heroTimers.push(
                 setTimeout(() => {
                   spinVid.classList.add("active");
-                  safePlayVideo(spinVid);
+                  const p = spinVid.play();
+                  if (p && typeof p.catch === "function") {
+                    p.catch(() => {
+                      if (isWeChat) startWxWebpFallback();
+                    });
+                  }
+                  // In WeChat, if video is still paused / stuck at frame 0 after 650ms, seamlessly switch to Animated WebP!
+                  if (isWeChat) {
+                    heroTimers.push(
+                      setTimeout(() => {
+                        if (!advanced && (spinVid.paused || spinVid.currentTime < 0.04)) {
+                          startWxWebpFallback();
+                        }
+                      }, 650)
+                    );
+                  }
                 }, 140)
               );
 
-              // Fallback timer in case slow network or strict power-saver blocks ended
-              heroTimers.push(setTimeout(advanceNext, 7800));
+              // Fallback timer in case slow network blocks ended
+              heroTimers.push(setTimeout(advanceNext, 8200));
             }, 10200)
           );
         };
@@ -1774,15 +1814,42 @@
         }
       }
 
-      // WeChat & iOS/Android first-gesture autoplay recovery for active Hero spin
-      function resumeActiveSpin() {
-        if (heroInView && activeSpinVid && activeSpinVid.paused && !activeSpinVid.ended) {
-          safePlayVideo(activeSpinVid);
+      // WeChat official bridge pre-unlock + first-gesture autoplay recovery
+      function wxUnlockVideos() {
+        const cur = hcSpins[structIdx];
+        ensureVideoLoaded(cur);
+        const doUnlock = () => {
+          if (activeSpinVid && !wxFallbackActive && activeSpinVid.paused) {
+            safePlayVideo(activeSpinVid);
+          } else if (cur && cur.paused && !activeSpinVid) {
+            const p = cur.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (activeSpinVid !== cur) {
+                  cur.pause();
+                  try { cur.currentTime = 0; } catch {}
+                }
+              }).catch(() => {});
+            }
+          }
+        };
+        if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+          window.WeixinJSBridge.invoke("getNetworkType", {}, doUnlock);
+        } else {
+          doUnlock();
         }
       }
-      document.addEventListener("WeixinJSBridgeReady", resumeActiveSpin, false);
+      document.addEventListener("WeixinJSBridgeReady", wxUnlockVideos, false);
       ["touchstart", "pointerdown"].forEach((ev) => {
-        window.addEventListener(ev, resumeActiveSpin, { passive: true });
+        window.addEventListener(
+          ev,
+          () => {
+            if (heroInView && activeSpinVid && !wxFallbackActive && activeSpinVid.paused && !activeSpinVid.ended) {
+              safePlayVideo(activeSpinVid);
+            }
+          },
+          { passive: true }
+        );
       });
 
       // Pause Hero cycle cleanly when user scrolls past Hero; resume when returning
